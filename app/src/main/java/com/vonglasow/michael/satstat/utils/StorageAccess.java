@@ -24,6 +24,10 @@ import android.os.Build;
 
 import androidx.core.content.ContextCompat;
 
+import com.vonglasow.michael.satstat.Const;
+
+import java.io.File;
+
 /**
  * Answers one question for the whole app: may we use the storage for offline maps?
  *
@@ -60,5 +64,36 @@ public class StorageAccess
 
         int result = ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_EXTERNAL_STORAGE);
         return (result == PackageManager.PERMISSION_GRANTED);
+    }
+
+
+    /**
+     * Gives the folder in which offline maps are looked for when the user has not picked one.
+     *
+     * On Android 11 and later this is a folder owned by the app, because the old
+     * default (shared storage) can no longer be read or written there.
+     * If that folder is not available, the old default is returned instead.
+     *
+     * @param context any valid context, may be null
+     * @return the absolute path of the folder, never null
+     */
+    public static String getDefaultMapPath(Context context)
+    {
+        if ((context == null) || (Build.VERSION.SDK_INT < Build.VERSION_CODES.R))
+        {
+            return Const.MAP_PATH_DEFAULT;
+        }
+
+        File appFolder = context.getExternalFilesDir(null);
+        if (appFolder == null)
+        {
+            // storage is not mounted right now
+            return Const.MAP_PATH_DEFAULT;
+        }
+
+        File mapFolder = new File(appFolder, "maps");
+        // create it if needed, a failure is fine because every user of the path checks it
+        mapFolder.mkdirs();
+        return mapFolder.getAbsolutePath();
     }
 }

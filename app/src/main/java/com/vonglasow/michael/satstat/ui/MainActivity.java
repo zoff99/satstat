@@ -462,7 +462,7 @@ public class MainActivity extends AppCompatActivity implements LocationListener,
 		prefCid2 = mSharedPreferences.getBoolean(Const.KEY_PREF_CID2, prefCid2);
 		prefWifiSort = Integer.valueOf(mSharedPreferences.getString(Const.KEY_PREF_WIFI_SORT, Integer.toString(prefWifiSort)));
 		prefMapOffline = mSharedPreferences.getBoolean(Const.KEY_PREF_MAP_OFFLINE, prefMapOffline);
-		prefMapPath = mSharedPreferences.getString(Const.KEY_PREF_MAP_PATH, prefMapPath);
+		prefMapPath = mSharedPreferences.getString(Const.KEY_PREF_MAP_PATH, StorageAccess.getDefaultMapPath(this));
 
 		ActionBar actionBar = getSupportActionBar();
 

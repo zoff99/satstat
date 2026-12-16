@@ -242,7 +242,7 @@ public class SettingsActivity extends AppCompatActivity implements OnPreferenceC
 		} else if (key.equals(Const.KEY_PREF_MAP_PATH)) {
 			SettingsFragment sf = (SettingsFragment) getFragmentManager().findFragmentById(android.R.id.content);
 			Preference prefMapPath = sf.findPreference(Const.KEY_PREF_MAP_PATH);
-			prefMapPathValue = mSharedPreferences.getString(Const.KEY_PREF_MAP_PATH, prefMapPathValue);
+			prefMapPathValue = mSharedPreferences.getString(Const.KEY_PREF_MAP_PATH, StorageAccess.getDefaultMapPath(this));
 			prefMapPath.setSummary(prefMapPathValue);
 		} else if (key.equals(Const.KEY_PREF_UPDATE_NETWORKS)) {
 			if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
@@ -261,7 +261,7 @@ public class SettingsActivity extends AppCompatActivity implements OnPreferenceC
 
 		SettingsFragment sf = (SettingsFragment) getFragmentManager().findFragmentById(android.R.id.content);
 		prefMapPath = sf.findPreference(Const.KEY_PREF_MAP_PATH);
-		prefMapPathValue = mSharedPreferences.getString(Const.KEY_PREF_MAP_PATH, prefMapPathValue);
+		prefMapPathValue = mSharedPreferences.getString(Const.KEY_PREF_MAP_PATH, StorageAccess.getDefaultMapPath(this));
 		prefMapPath.setSummary(prefMapPathValue);
 		prefMapPath.setOnPreferenceClickListener(this);
 		prefMapDownload = sf.findPreference(Const.KEY_PREF_MAP_DOWNLOAD);

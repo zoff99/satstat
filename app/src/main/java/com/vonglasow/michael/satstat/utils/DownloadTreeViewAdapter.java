@@ -260,7 +260,7 @@ public class DownloadTreeViewAdapter extends AbstractTreeViewAdapter<RemoteFile>
         		});
         	} else {
         		File mapFile = new File(
-        				sharedPreferences.getString(Const.KEY_PREF_MAP_PATH, Const.MAP_PATH_DEFAULT),
+        				sharedPreferences.getString(Const.KEY_PREF_MAP_PATH, StorageAccess.getDefaultMapPath(getActivity())),
         				rfile.name);
         		downloadFileProgress.setVisibility(View.INVISIBLE);
         		downloadCancel.setVisibility(View.GONE);
@@ -304,7 +304,7 @@ public class DownloadTreeViewAdapter extends AbstractTreeViewAdapter<RemoteFile>
         	if (!downloadsByUri.containsValue(rfile.getUri())) {
         		// Download file
         		final File mapFile = new File(
-        				sharedPreferences.getString(Const.KEY_PREF_MAP_PATH, Const.MAP_PATH_DEFAULT),
+        				sharedPreferences.getString(Const.KEY_PREF_MAP_PATH, StorageAccess.getDefaultMapPath(getActivity())),
         				rfile.name);
 
         		if (downloadsByFile.containsKey(mapFile)) {
