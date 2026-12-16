@@ -450,14 +450,14 @@ public class MapSectionFragment extends Fragment {
 		providerInvalidationHandler = new Handler();
 		providerInvalidators = new HashMap<String, Runnable>();
 
-		onlineTileSource = new OnlineTileSource(Const.TILE_SERVER_OSM, 80);
+		onlineTileSource = new OnlineTileSource(Const.TILE_SERVER_OSM, Const.TILE_PORT_OSM);
 		onlineTileSource.setUserAgent(String.format("%s/%s (%s)", "SatStat", versionName, System.getProperty("http.agent")));
 		onlineTileSource.setName(Const.TILE_CACHE_OSM)
 		.setAlpha(false)
 		.setBaseUrl(Const.TILE_URL_OSM)
 		.setExtension(Const.TILE_EXTENSION_OSM)
 		.setParallelRequestsLimit(8)
-		.setProtocol("http")
+		.setProtocol(Const.TILE_PROTOCOL_OSM)
 		.setTileSize(256)
 		.setZoomLevelMax((byte) 18)
 		.setZoomLevelMin((byte) 0);

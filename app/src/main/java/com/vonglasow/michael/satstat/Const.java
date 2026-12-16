@@ -135,13 +135,21 @@ public class Const {
 	public static final String TILE_CACHE_OSM = "OSM";
 	
 	/**
-	 * Tile servers for Mapquest
+	 * Tile servers for OSM (a single host, OSM no longer uses a/b/c names)
 	 */
 	public static final String[] TILE_SERVER_OSM = {
-		"a.tile.openstreetmap.org",
-		"b.tile.openstreetmap.org",
-		"c.tile.openstreetmap.org"
+		"tile.openstreetmap.org"
 	};
+
+	/**
+	 * Port for the OSM tile servers (HTTPS)
+	 */
+	public static final int TILE_PORT_OSM = 443;
+
+	/**
+	 * Protocol for the OSM tile servers (Android blocks plain HTTP by default)
+	 */
+	public static final String TILE_PROTOCOL_OSM = "https";
 	
 	/**
 	 * Tile URL for OSM (anything between server name and zoom level)
