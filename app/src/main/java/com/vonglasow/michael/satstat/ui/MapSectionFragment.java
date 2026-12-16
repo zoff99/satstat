@@ -266,17 +266,33 @@ public class MapSectionFragment extends Fragment {
 			MultiMapDataStore mapDataStore = new MultiMapDataStore(DataPolicy.DEDUPLICATE);
 			File mapDir = new File(mainActivity.prefMapPath);
 			Log.i(TAG, String.format("Looking for maps in: %s", mapDir.getName()));
+			File[] mapFiles = null;
 			if (mapDir.exists() && mapDir.canRead() && mapDir.isDirectory())
-				for (File file : mapDir.listFiles())
-					if (file.isFile())
-						try {
-							MapFile mapFile = new MapFile(file);
-							mapDataStore.addMapDataStore(mapFile, false, false);
-							Log.i(TAG, String.format("Added map file: %s", file.getName()));
-						} catch (MapFileException e) {
-							// not a map file, skip
-							Log.w(TAG, String.format("Could not add map file: %s", file.getName()));
-						}
+			{
+				// listFiles() returns null if the folder cannot be read, so check before looping
+				mapFiles = mapDir.listFiles();
+			}
+			if (mapFiles == null)
+			{
+				mapFiles = new File[0];
+			}
+			for (File file : mapFiles)
+			{
+				if (file.isFile())
+				{
+					try
+					{
+						MapFile mapFile = new MapFile(file);
+						mapDataStore.addMapDataStore(mapFile, false, false);
+						Log.i(TAG, String.format("Added map file: %s", file.getName()));
+					}
+					catch (MapFileException e)
+					{
+						// not a map file, skip
+						Log.w(TAG, String.format("Could not add map file: %s", file.getName()));
+					}
+				}
+			}
 
 			mapRendererLayer = new TileRendererLayer(mapRendererTileCache, mapDataStore,
 					mapMap.getModel().mapViewPosition, false, true, false, AndroidGraphicFactory.INSTANCE);
