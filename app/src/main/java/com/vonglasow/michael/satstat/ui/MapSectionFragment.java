@@ -67,6 +67,7 @@ import android.content.res.Resources;
 import android.content.res.TypedArray;
 import android.graphics.drawable.Drawable;
 import com.vonglasow.michael.satstat.utils.SatInfo;
+import com.vonglasow.michael.satstat.utils.StorageAccess;
 import android.location.GnssStatus;
 import android.location.Location;
 import android.location.LocationManager;
@@ -232,7 +233,7 @@ public class MapSectionFragment extends Fragment {
 		LayerManager layerManager = mapMap.getLayerManager();
 		Layers layers = layerManager.getLayers();
 
-		if (mainActivity.prefMapOffline && (ContextCompat.checkSelfPermission(mainActivity, Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED)) {
+		if (mainActivity.prefMapOffline && StorageAccess.isStorageAccessGranted(mainActivity)) {
 			/*
 			 * If offline maps are enabled AND we have storage permission, use offline map tiles.
 			 * Skip this step if we don't have permission, else we would pollute the cache with blank tiles.

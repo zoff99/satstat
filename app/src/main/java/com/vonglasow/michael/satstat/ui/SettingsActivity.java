@@ -30,6 +30,7 @@ import org.mapsforge.map.layer.cache.TileCache;
 import com.vonglasow.michael.satstat.Const;
 import com.vonglasow.michael.satstat.PasvLocListenerService;
 import com.vonglasow.michael.satstat.R;
+import com.vonglasow.michael.satstat.utils.StorageAccess;
 
 import android.Manifest;
 import android.location.LocationManager;
@@ -144,10 +145,14 @@ public class SettingsActivity extends AppCompatActivity implements OnPreferenceC
 			startActivityForResult(intent, REQUEST_CODE_PICK_MAP_PATH);
 			return true;
 		} else if (preference == prefMapDownload) {
-			if (ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED)
+			if (StorageAccess.isStorageAccessGranted(this))
+			{
 				startActivity(new Intent(this, MapDownloadActivity.class));
+			}
 			else
+			{
 				ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, Const.PERM_REQUEST_MAP_DOWNLOAD);
+			}
 			return true;
 		} else if (preference == prefMapPurge) {
 			TileCache mapRendererTileCache = AndroidUtil.createExternalStorageTileCache(this,

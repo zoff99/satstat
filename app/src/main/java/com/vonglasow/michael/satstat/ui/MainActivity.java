@@ -58,6 +58,7 @@ import android.hardware.SensorManager;
 
 import com.vonglasow.michael.satstat.BuildConfig;
 import com.vonglasow.michael.satstat.utils.SatInfo;
+import com.vonglasow.michael.satstat.utils.StorageAccess;
 import android.location.GnssStatus;
 import android.location.Location;
 import android.location.LocationListener;
@@ -799,8 +800,10 @@ public class MainActivity extends AppCompatActivity implements LocationListener,
 			prefMapOffline = sharedPreferences.getBoolean(Const.KEY_PREF_MAP_OFFLINE, prefMapOffline);
 			if (mapSectionFragment != null)
 				mapSectionFragment.onMapSourceChanged();
-			if (prefMapOffline && (ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED))
+			if (prefMapOffline && !StorageAccess.isStorageAccessGranted(this))
+			{
 				ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, Const.PERM_REQUEST_OFFLINE_MAP);
+			}
 		} else if (key.equals(Const.KEY_PREF_MAP_PATH)) {
 			prefMapPath = sharedPreferences.getString(Const.KEY_PREF_MAP_PATH, prefMapPath);
 			if (mapSectionFragment != null)
@@ -851,8 +854,10 @@ public class MainActivity extends AppCompatActivity implements LocationListener,
 		 */
 		if (prefMapOffline
 			&& (mapSectionFragment != null)
-			&& (ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED))
+			&& StorageAccess.isStorageAccessGranted(this))
+		{
 			mapSectionFragment.onMapSourceChanged();
+		}
 
 		requestPermissions();
 
@@ -985,8 +990,10 @@ public class MainActivity extends AppCompatActivity implements LocationListener,
 		}
 
 		if (permsRequested[Const.PERM_REQUEST_OFFLINE_MAP]) {
-			if (ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED)
+			if (!StorageAccess.isStorageAccessGranted(this))
+			{
 				perms.add(Manifest.permission.WRITE_EXTERNAL_STORAGE);
+			}
 		}
 
 		if (perms.size() > 0)
