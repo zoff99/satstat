@@ -19,18 +19,14 @@
 
 package com.vonglasow.michael.satstat.ui;
 
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
-
 import android.os.Bundle;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import android.text.Html;
 import android.view.MenuItem;
 import android.widget.TextView;
-import android.content.pm.PackageManager;
 
+import com.vonglasow.michael.satstat.BuildConfig;
 import com.vonglasow.michael.satstat.R;
 
 public class AboutActivity extends AppCompatActivity {
@@ -45,25 +41,7 @@ public class AboutActivity extends AppCompatActivity {
 
 		TextView aboutBuild = (TextView) findViewById(R.id.aboutBuild);
 		
-		InputStream buildInStream = getResources().openRawResource(R.raw.build);
-		ByteArrayOutputStream buildOutStream = new ByteArrayOutputStream();
-		
-		int i;
-		try {
-			i = buildInStream.read();
-			while (i != -1) {
-				if (i >= 32) buildOutStream.write(i);
-				i = buildInStream.read();
-			}
-			buildInStream.close();
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-		try {
-			aboutBuild.setText(String.format("%s %s (%s)", this.getString(R.string.about_version), getPackageManager().getPackageInfo(getPackageName(), 0).versionName, buildOutStream.toString()));
-		} catch(PackageManager.NameNotFoundException e) {
-			aboutBuild.setText(buildOutStream.toString());
-		}
+		aboutBuild.setText(String.format("%s %s", this.getString(R.string.about_version), BuildConfig.VERSION_NAME));
 		
 		TextView aboutText = (TextView) findViewById(R.id.aboutText);
 		aboutText.setText(Html.fromHtml(this.getString(R.string.about_text)));

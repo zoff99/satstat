@@ -21,8 +21,6 @@ package com.vonglasow.michael.satstat.ui;
 
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.io.InputStream;
 import java.io.PrintStream;
 import java.lang.Thread.UncaughtExceptionHandler;
 import java.text.DateFormat;
@@ -420,21 +418,9 @@ public class MainActivity extends AppCompatActivity implements LocationListener,
 				File dumpFile = new File (dumpDir, fileName);
 				PrintStream s;
 				try {
-					InputStream buildInStream = getResources().openRawResource(R.raw.build);
 					s = new PrintStream(dumpFile);
 					s.append("SatStat build: ");
-
-					int i;
-					try {
-						i = buildInStream.read();
-						while (i != -1) {
-							s.write(i);
-							i = buildInStream.read();
-						}
-						buildInStream.close();
-					} catch (IOException e1) {
-						e1.printStackTrace();
-					}
+					s.append(BuildConfig.VERSION_NAME + " (" + BuildConfig.GitHash + ")");
 
 					s.append("\n\n");
 					e.printStackTrace(s);
