@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
 
-    <string name="app_name">SatStat</string>
+    <string name="app_name">SatStat NG</string>
     <string name="action_settings">Beállítások</string>
     <string name="action_record">Rögzítés</string>
     <string name="action_stop_record">Rögzítés megállítása</string>
@@ -248,7 +248,7 @@
     <string name="status_perm_location">A pozíció és a hálózati információk megjelenítéséhez engedélyezned kell a hozzáférést az eszköz helyadataihoz</string>
     <string name="status_perm_refresh_agps">Az AGPS adatok frissítéséhez engedélyezned kell a hozzáférést az eszköz helyadataihoz</string>
     <string name="status_perm_offline_map">Offline térkép letöltéséhez engedélyezned kell a hozzáférést a Tárolóhoz</string>
-    <string name="notify_perm_title">A SatStat megigényli a szükséges jogokat</string>
+    <string name="notify_perm_title">A SatStat NG megigényli a szükséges jogokat</string>
     <string name="notify_perm_body">Érintsd meg az engedélyezéshez vagy tiltáshoz</string>
     <string name="pref_cid2">Mindkét cella ID formátum megjelenítése</string>
     <string name="pref_cid2_summary">Megjelenítés különválasztott és egyben lévő formában is. A fentebb kiválasztott formátum jelenik meg felül.</string>

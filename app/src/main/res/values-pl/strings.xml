@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
 
-    <string name="app_name">SatStat</string>
+    <string name="app_name">SatStat NG</string>
     <string name="action_settings">Ustawienia</string>
     <string name="action_record">Nagrywaj</string>
     <string name="action_stop_record">Zatrzymaj nagrywanie</string>
@@ -277,7 +277,7 @@
     <string name="status_perm_location">Żadne informacje o lokalizacji ani informacje o radiu nie będą wyświetlane, chyba że udzielisz pozwolenia na dostęp do lokalizacji urządzenia</string>
     <string name="status_perm_refresh_agps">Aby odświeżyć dane AGPS, musisz udzielić pozwolenia na dostęp do lokalizacji urządzenia</string>
     <string name="status_perm_offline_map">Aby korzystać z map offline, musisz udzielić pozwolenia na dostęp do plików</string>
-    <string name="notify_perm_title">SatStat prosi o uprawnienia</string>
+    <string name="notify_perm_title">SatStat NG prosi o uprawnienia</string>
     <string name="notify_perm_body">Dotknij, aby przyznać lub odmówić</string>
     <string name="pref_cid2">Wyświetl oba formaty identyfikatorów komórek</string>
     <string name="pref_cid2_summary">Pokaż formularze podzielone i nierozdzielone, przy czym ten wybrany powyżej pojawi się na górze</string>

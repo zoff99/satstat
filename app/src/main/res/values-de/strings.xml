@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="app_name">SatStat</string>
+    <string name="app_name">SatStat NG</string>
     <string name="action_settings">Einstellungen</string>
     <string name="action_record">Aufzeichnen</string>
     <string name="action_stop_record">Aufzeichnung beenden</string>
@@ -237,7 +237,7 @@
     <string name="status_perm_location">Standort- und Funknetzinformationen werden erst angezeigt, wenn Sie den Zugriff auf den Standort Ihres Geräts zulassen</string>
     <string name="status_perm_refresh_agps">Um AGPS-Daten zu aktualisieren, müsen Sie den Zugriff auf den Standort Ihres Geräts zulassen</string>
     <string name="status_perm_offline_map">Um Offline-Karten zu benutzen, müssen Sie den Zugriff auf Dateien zulassen</string>
-    <string name="notify_perm_title">SatStat benötigt Berechtigungen</string>
+    <string name="notify_perm_title">SatStat NG benötigt Berechtigungen</string>
     <string name="notify_perm_body">Zum Zulassen oder Verweigern antippen</string>
     <string name="pref_cid2">Cell-IDs in beiden Formaten anzeigen</string>
     <string name="pref_cid2_summary">Sowohl die geteilte als auch die ungeteilte Form werden angezeigt; die vorherige Option gibt an, welche Form zuerst erscheint</string>

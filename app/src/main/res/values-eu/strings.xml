@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
 
-    <string name="app_name">SatStat</string>
+    <string name="app_name">SatStat NG</string>
     <string name="action_settings">Ezarpenak</string>
     <string name="action_record">Grabatu</string>
     <string name="action_stop_record">Gelditu grabaketa</string>
@@ -273,7 +273,7 @@
     <string name="status_perm_location">Ez da kokapen- edo sare-informaziorik erakutsiko gailuaren kokapena atzitzeko baimena eman ezean</string>
     <string name="status_perm_refresh_agps">AGPS datuak freskatzeko gailuaren kokapena atzitzeko baimena eman behar duzu</string>
     <string name="status_perm_offline_map">Lineaz kanpoko mapak erabiltzeko fitxategiak atzitzeko baimena eman behar duzu</string>
-    <string name="notify_perm_title">SatStat baimenak eskatzen ari da</string>
+    <string name="notify_perm_title">SatStat NG baimenak eskatzen ari da</string>
     <string name="notify_perm_body">Ukitu baimendu edo ukatzeko</string>
     <string name="pref_cid2">Erakutsi gailu ID formatu biak</string>
     <string name="pref_cid2_summary">Erakutsi banandutako eta banandu gabeko formak, goian hautatutakoa lehenengo agertuko dela</string>

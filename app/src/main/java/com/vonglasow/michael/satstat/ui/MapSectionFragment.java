@@ -468,7 +468,7 @@ public class MapSectionFragment extends Fragment {
 		providerInvalidators = new HashMap<String, Runnable>();
 
 		onlineTileSource = new OnlineTileSource(Const.TILE_SERVER_OSM, Const.TILE_PORT_OSM);
-		onlineTileSource.setUserAgent(String.format("%s/%s (%s)", "SatStat", versionName, System.getProperty("http.agent")));
+		onlineTileSource.setUserAgent(String.format("%s/%s (%s)", "SatStatNG", versionName, System.getProperty("http.agent")));
 		onlineTileSource.setName(Const.TILE_CACHE_OSM)
 		.setAlpha(false)
 		.setBaseUrl(Const.TILE_URL_OSM)

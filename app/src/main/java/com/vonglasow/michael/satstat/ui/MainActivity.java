@@ -418,7 +418,7 @@ public class MainActivity extends AppCompatActivity implements LocationListener,
 				PrintStream s;
 				try {
 					s = new PrintStream(dumpFile);
-					s.append("SatStat build: ");
+					s.append("SatStat NG build: ");
 					s.append(BuildConfig.VERSION_NAME + " (" + BuildConfig.GitHash + ")");
 
 					s.append("\n\n");

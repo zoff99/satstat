@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="app_name">SatStat</string>
+    <string name="app_name">SatStat NG</string>
     <string name="action_settings">Configurazione</string>
     <string name="action_record">Registra</string>
     <string name="action_stop_record">Termina registrazione</string>
@@ -232,7 +232,7 @@
     <string name="status_perm_location">Per vedere posizione o reti, bisogna consentire l\'accesso alla posizione di questo dispositivo</string>
     <string name="status_perm_refresh_agps">Per ricaricare dati AGPS, bisogna consentire l\'accesso alla posizione di questo dispositivo</string>
     <string name="status_perm_offline_map">Per utilizzare delle mappe offline, bisogna consentire l\'accesso alle file sul dispositivo</string>
-    <string name="notify_perm_title">SatStat sta richiedendo permessi</string>
+    <string name="notify_perm_title">SatStat NG sta richiedendo permessi</string>
     <string name="notify_perm_body">Tocca per consentire o negare</string>
     <string name="pref_cid2">Mostrare cell ID in entrambi formati</string>
     <string name="pref_cid2_summary">Mostrare sia la forma suddivisa che quella combinata (quella selezionata sopra verrà mostrata sopra l\'altra)</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="app_name">SatStat</string>
+    <string name="app_name">SatStat NG</string>
     <string name="action_settings">Configuració</string>
     <string name="action_record">Registra</string>
     <string name="action_stop_record">Acaba registració</string>
@@ -231,7 +231,7 @@
     <string name="status_perm_location">Per veure ubicació o xarxes, cal permetre l\'accés a l\'ubicació del dispositiu</string>
     <string name="status_perm_refresh_agps">Per actualitzar dades AGPS, cal permetre l\'accés a l\'ubicació del dispositiu</string>
     <string name="status_perm_offline_map">Per utilitzar mapes offline, cal permetre l\'accés a fitxers</string>
-    <string name="notify_perm_title">SatStat necessita permisos</string>
+    <string name="notify_perm_title">SatStat NG necessita permisos</string>
     <string name="notify_perm_body">Toca per permetre o denegar</string>
     <string name="pref_cid2">Mostra tots dos formats de l\'ID de cel·la</string>
     <!-- <string name="pref_cid2_summary">Show both split and non-split forms, with the one selected above appearing on top</string> -->

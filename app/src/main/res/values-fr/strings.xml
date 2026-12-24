@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="app_name">SatStat</string>
+    <string name="app_name">SatStat NG</string>
     <string name="action_settings">Configuration</string>
     <string name="action_record">Enregistrement</string>
     <string name="action_stop_record">Stopper l\'enregistrement</string>
@@ -243,7 +243,7 @@
     <string name="status_perm_location">Aucune position ou information radio ne peut être affichée sans la permission d\'accéder à la position de l\'appareil</string>
     <string name="status_perm_refresh_agps">Pour rafraîchir les données AGPS, vous devez donner la permission d\'accéder à la position de l\'appareil</string>
     <string name="status_perm_offline_map">Pour utiliser les cartes hors connexion, vous devez donner la permission d\'accéder aux fichiers</string>
-    <string name="notify_perm_title">SatStat requiert des permissions</string>
+    <string name="notify_perm_title">SatStat NG requiert des permissions</string>
     <string name="notify_perm_body">Toucher pour accepter ou refuser</string>
     <string name="pref_cid2">Afficher les deux formats de cellule</string>
     <string name="pref_cid2_summary">Afficher les deux formes fractionnées et non fractionnées, avec celui sélectionné ci-dessus apparaissant au-dessus</string>

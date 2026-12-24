@@ -1,6 +1,6 @@
 A diagnostic tool that displays data reported by sensors in the phone.
 
-This is a maintained fork of SatStat.
+SatStat NG is a maintained fork of SatStat.
 
 What is different here:
 

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
 
-    <string name="app_name">SatStat</string>
+    <string name="app_name">SatStat NG</string>
     <string name="action_settings">Settings</string>
     <string name="action_record">Record</string>
     <string name="action_stop_record">Stop recording</string>
@@ -282,7 +282,7 @@
     <string name="status_perm_location">No location or radio information will be shown unless you grant permission to access the device\'s location</string>
     <string name="status_perm_refresh_agps">To refresh AGPS data, you must grant permission to access the device\'s location</string>
     <string name="status_perm_offline_map">To use offline maps, you must grant permission to access files</string>
-    <string name="notify_perm_title">SatStat is requesting permissions</string>
+    <string name="notify_perm_title">SatStat NG is requesting permissions</string>
     <string name="notify_perm_body">Touch to grant or deny</string>
     <string name="pref_cid2">Display both cell ID formats</string>
     <string name="pref_cid2_summary">Show both split and non-split forms, with the one selected above appearing on top</string>
