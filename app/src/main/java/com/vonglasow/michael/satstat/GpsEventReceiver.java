@@ -196,7 +196,7 @@ public class GpsEventReceiver extends BroadcastReceiver {
 			SharedPreferences sharedPref = (SharedPreferences) args[2];
 			long freqMillis = (Long) args[3];
 			
-			int nc = WifiCapabilities.getNetworkConnectivity();
+			int nc = WifiCapabilities.getNetworkConnectivity(mContext);
 			if (nc == WifiCapabilities.NETWORK_CAPTIVE_PORTAL) {
 				// portale cattivo che non ci permette di scaricare i dati AGPS
 				Log.i(GpsEventReceiver.class.getSimpleName(), "Captive portal detected, cannot update AGPS data");
