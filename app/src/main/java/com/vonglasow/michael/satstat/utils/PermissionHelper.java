@@ -85,7 +85,7 @@ public class PermissionHelper {
 		PendingIntent permPendingIntent =
 				stackBuilder.getPendingIntent(
 						0,
-						PendingIntent.FLAG_UPDATE_CURRENT
+						PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
 						);
 
 		NotificationCompat.Builder builder = new NotificationCompat.Builder(context)

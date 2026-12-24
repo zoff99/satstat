@@ -41,6 +41,7 @@ import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.net.wifi.WifiManager;
 import android.os.AsyncTask;
+import android.os.Build;
 import android.preference.PreferenceManager;
 import androidx.core.content.ContextCompat;
 import android.util.Log;
@@ -206,12 +207,19 @@ public class GpsEventReceiver extends BroadcastReceiver {
 			}
 			
 			AlarmManager alm = (AlarmManager) mContext.getSystemService(Context.ALARM_SERVICE);
-			PendingIntent pi = PendingIntent.getBroadcast(mContext, 0, agpsIntent, PendingIntent.FLAG_UPDATE_CURRENT);
+			PendingIntent pi = PendingIntent.getBroadcast(mContext, 0, agpsIntent,
+					PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 			alm.cancel(pi);
 
 			LocationManager locman = (LocationManager) mContext.getSystemService(Context.LOCATION_SERVICE);
 			List<String> allProviders = locman.getAllProviders();
-			PendingIntent tempIntent = PendingIntent.getBroadcast(mContext, 0, mLocationIntent, PendingIntent.FLAG_UPDATE_CURRENT);
+			// the system adds the location to this intent, so it must be mutable on Android 12+
+			int locationFlags = PendingIntent.FLAG_UPDATE_CURRENT;
+			if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
+			{
+				locationFlags = locationFlags | PendingIntent.FLAG_MUTABLE;
+			}
+			PendingIntent tempIntent = PendingIntent.getBroadcast(mContext, 0, mLocationIntent, locationFlags);
 			Log.i(GpsEventReceiver.class.getSimpleName(), "Requesting AGPS data update");
 			try {
 				if (allProviders.contains(LocationManager.GPS_PROVIDER))
