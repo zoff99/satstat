@@ -82,7 +82,6 @@ import android.telephony.CellLocation;
 import android.telephony.PhoneStateListener;
 import static android.telephony.PhoneStateListener.LISTEN_CELL_INFO;
 import static android.telephony.PhoneStateListener.LISTEN_CELL_LOCATION;
-import static android.telephony.PhoneStateListener.LISTEN_DATA_CONNECTION_STATE;
 import static android.telephony.PhoneStateListener.LISTEN_NONE;
 import static android.telephony.PhoneStateListener.LISTEN_SIGNAL_STRENGTHS;
 import static com.vonglasow.michael.satstat.utils.SatInfo.CONSTELLATION_IRNSS_HELPER;
@@ -908,14 +907,10 @@ public class MainActivity extends AppCompatActivity implements LocationListener,
 	 */
 	private void registerPhoneStateListener() {
 		boolean hasFineLocation = ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED;
-		boolean hasPhoneState = ContextCompat.checkSelfPermission(this, Manifest.permission.READ_PHONE_STATE) == PackageManager.PERMISSION_GRANTED;
 
 		int events = LISTEN_SIGNAL_STRENGTHS;
 		if (hasFineLocation) {
 			events |= LISTEN_CELL_INFO | LISTEN_CELL_LOCATION;
-		}
-		if (hasPhoneState) {
-			events |= LISTEN_DATA_CONNECTION_STATE;
 		}
 
 		try {
