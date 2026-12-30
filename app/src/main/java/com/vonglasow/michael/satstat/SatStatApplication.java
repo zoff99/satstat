@@ -35,9 +35,15 @@ public class SatStatApplication extends Application implements OnRequestPermissi
 			if (permissions[i].equals(Manifest.permission.ACCESS_FINE_LOCATION) && (grantResults[i] == PackageManager.PERMISSION_GRANTED))
 				isGranted = true;
 		if (isGranted)
-			sendBroadcast(new Intent(Const.AGPS_DATA_EXPIRED));
+		{
+			Intent agpsIntent = new Intent(Const.AGPS_DATA_EXPIRED);
+			agpsIntent.setClass(this, GpsEventReceiver.class);
+			sendBroadcast(agpsIntent);
+		}
 		else
+		{
 			Log.w("PasvLocListenerService", "ACCESS_FINE_LOCATION permission not granted. AGPS data could not be updated.");
+		}
 	}
 
 }

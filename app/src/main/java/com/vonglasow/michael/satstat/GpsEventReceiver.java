@@ -207,6 +207,8 @@ public class GpsEventReceiver extends BroadcastReceiver {
 			}
 			
 			AlarmManager alm = (AlarmManager) mContext.getSystemService(Context.ALARM_SERVICE);
+			// Android 8 and later only deliver the alarm if the intent names the receiver
+			agpsIntent.setClass(mContext, GpsEventReceiver.class);
 			PendingIntent pi = PendingIntent.getBroadcast(mContext, 0, agpsIntent,
 					PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 			alm.cancel(pi);
