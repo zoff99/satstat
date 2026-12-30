@@ -147,6 +147,7 @@ public class SettingsActivity extends AppCompatActivity implements OnPreferenceC
 			if (grantResults[0] == PackageManager.PERMISSION_GRANTED) {
 				NotificationManager notificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
 				notificationManager.cancel(Const.PERM_REQUEST_LOCATION_NOTIFICATION);
+				PasvLocListenerService.startIfEnabled(this);
 			} else
 				Log.i(TAG, "ACCESS_FINE_LOCATION permission not granted, a notification will appear when it is needed");
 		}
@@ -176,6 +177,10 @@ public class SettingsActivity extends AppCompatActivity implements OnPreferenceC
 				this.stopService(stopServiceIntent);
 			} else if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
 				needsLocationPerm = true;
+			}
+			else
+			{
+				PasvLocListenerService.startIfEnabled(this);
 			}
 		} else if (key.equals(Const.KEY_PREF_UPDATE_FREQ)) {
 			// this piece of code is necessary because Android has no way

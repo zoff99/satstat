@@ -79,6 +79,36 @@ public class PasvLocListenerService extends Service implements LocationListener,
 	private LocationManager mLocationManager;
 	private NotificationCompat.Builder mBuilder;
 	private SharedPreferences mSharedPreferences;
+	/**
+	 * Starts the service if a GPS notification is switched on.
+	 * <p>
+	 * Only call this while an activity of this app is visible. Android does not let an app
+	 * in the background start a service which uses the location.
+	 */
+	public static void startIfEnabled(Context context)
+	{
+		SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+		boolean notifyFix = prefs.getBoolean(Const.KEY_PREF_NOTIFY_FIX, false);
+		boolean notifySearch = prefs.getBoolean(Const.KEY_PREF_NOTIFY_SEARCH, false);
+		if (!(notifyFix || notifySearch))
+		{
+			return;
+		}
+		if (ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED)
+		{
+			return;
+		}
+		try
+		{
+			context.startService(new Intent(context, PasvLocListenerService.class));
+		}
+		catch (IllegalStateException e)
+		{
+			// the app is not in the foreground, the next visible activity will try again
+			Log.w(TAG, "Cannot start notification service: " + e.getMessage());
+		}
+	}
+
 	@Override
 	public IBinder onBind(Intent arg0) {
 		return null;

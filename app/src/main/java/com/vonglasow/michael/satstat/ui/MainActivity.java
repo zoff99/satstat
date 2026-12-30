@@ -98,6 +98,7 @@ import android.widget.Toast;
 
 import com.vonglasow.michael.satstat.Const;
 import com.vonglasow.michael.satstat.GpsEventReceiver;
+import com.vonglasow.michael.satstat.PasvLocListenerService;
 import com.vonglasow.michael.satstat.R;
 import com.vonglasow.michael.satstat.data.CellTower;
 import com.vonglasow.michael.satstat.data.CellTowerList;
@@ -768,6 +769,14 @@ public class MainActivity extends AppCompatActivity implements LocationListener,
 			if (sharedPreferences.getBoolean(Const.KEY_PREF_MAP_PURGE, false) && (mapSectionFragment != null))
 				mapSectionFragment.onMapSourceChanged();
 		}
+	}
+
+	@Override
+	protected void onResume()
+	{
+		super.onResume();
+		// this also runs after a permission dialog has been closed
+		PasvLocListenerService.startIfEnabled(this);
 	}
 
 	@Override
