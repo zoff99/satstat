@@ -224,6 +224,8 @@ public class GpsEventReceiver extends BroadcastReceiver {
 			try {
 				if (allProviders.contains(LocationManager.GPS_PROVIDER))
 					locman.requestLocationUpdates(LocationManager.GPS_PROVIDER, 0, 0, tempIntent);
+				// newer Android versions know the "psds" command, older ones the "xtra" command
+				locman.sendExtraCommand("gps", "force_psds_injection", null);
 				locman.sendExtraCommand("gps", "force_xtra_injection", null);
 				locman.sendExtraCommand("gps", "force_time_injection", null);
 				locman.removeUpdates(tempIntent);
