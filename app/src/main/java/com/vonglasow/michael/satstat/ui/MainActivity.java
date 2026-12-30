@@ -56,7 +56,6 @@ import android.hardware.SensorManager;
 
 import com.vonglasow.michael.satstat.BuildConfig;
 import com.vonglasow.michael.satstat.utils.SatInfo;
-import com.vonglasow.michael.satstat.utils.StorageAccess;
 import android.location.GnssStatus;
 import android.location.Location;
 import android.location.LocationListener;
@@ -207,8 +206,6 @@ public class MainActivity extends AppCompatActivity implements LocationListener,
 	boolean prefCid = false;
 	boolean prefCid2 = false;
 	int prefWifiSort = 0;
-	boolean prefMapOffline = false;
-	String prefMapPath = Const.MAP_PATH_DEFAULT;
 
 	private boolean mDemoGnss = false;
 	private boolean mDemoFed = false;
@@ -446,8 +443,6 @@ public class MainActivity extends AppCompatActivity implements LocationListener,
 		prefCid = mSharedPreferences.getBoolean(Const.KEY_PREF_CID, prefCid);
 		prefCid2 = mSharedPreferences.getBoolean(Const.KEY_PREF_CID2, prefCid2);
 		prefWifiSort = Integer.valueOf(mSharedPreferences.getString(Const.KEY_PREF_WIFI_SORT, Integer.toString(prefWifiSort)));
-		prefMapOffline = mSharedPreferences.getBoolean(Const.KEY_PREF_MAP_OFFLINE, prefMapOffline);
-		prefMapPath = mSharedPreferences.getString(Const.KEY_PREF_MAP_PATH, StorageAccess.getDefaultMapPath(this));
 
 		ActionBar actionBar = getSupportActionBar();
 
@@ -640,18 +635,6 @@ public class MainActivity extends AppCompatActivity implements LocationListener,
 					messageBuilder.append(getString(R.string.status_perm_location));
 					Log.w(TAG, "ACCESS_FINE_LOCATION permission not granted. Location and cell info will not be available.");
 				} // if grantResults[i]
-			} else if (permissions[i].equals(Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
-				if (grantResults[i] == PackageManager.PERMISSION_GRANTED) {
-					if (permsRequested[Const.PERM_REQUEST_OFFLINE_MAP] && (mapSectionFragment != null)) {
-						mapSectionFragment.onMapSourceChanged();
-						permsRequested[Const.PERM_REQUEST_OFFLINE_MAP] = false;
-					}
-				} else {
-					if (messageBuilder.length() > 0)
-						messageBuilder.append("\n");
-					messageBuilder.append(getString(R.string.status_perm_offline_map));
-					Log.w(TAG, "WRITE_EXTERNAL_STORAGE permission not granted. Offline map will not be available.");
-				}
 			} // if permissions[i].equals()
 		// for i
 		String message = messageBuilder.toString();
@@ -781,18 +764,6 @@ public class MainActivity extends AppCompatActivity implements LocationListener,
 			prefCid2 = sharedPreferences.getBoolean(Const.KEY_PREF_CID2, prefCid2);
 		} else if (key.equals(Const.KEY_PREF_WIFI_SORT)) {
 			prefWifiSort = Integer.valueOf(mSharedPreferences.getString(Const.KEY_PREF_WIFI_SORT, Integer.toString(prefWifiSort)));
-		} else if (key.equals(Const.KEY_PREF_MAP_OFFLINE)) {
-			prefMapOffline = sharedPreferences.getBoolean(Const.KEY_PREF_MAP_OFFLINE, prefMapOffline);
-			if (mapSectionFragment != null)
-				mapSectionFragment.onMapSourceChanged();
-			if (prefMapOffline && !StorageAccess.isStorageAccessGranted(this))
-			{
-				ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, Const.PERM_REQUEST_OFFLINE_MAP);
-			}
-		} else if (key.equals(Const.KEY_PREF_MAP_PATH)) {
-			prefMapPath = sharedPreferences.getString(Const.KEY_PREF_MAP_PATH, prefMapPath);
-			if (mapSectionFragment != null)
-				mapSectionFragment.onMapSourceChanged();
 		} else if (key.equals(Const.KEY_PREF_MAP_PURGE)) {
 			if (sharedPreferences.getBoolean(Const.KEY_PREF_MAP_PURGE, false) && (mapSectionFragment != null))
 				mapSectionFragment.onMapSourceChanged();
@@ -830,19 +801,6 @@ public class MainActivity extends AppCompatActivity implements LocationListener,
 
 		// A connection to the supplicant has been established or the connection to the supplicant has been lost.
 		registerReceiver(mWifiScanReceiver, new IntentFilter(WifiManager.SUPPLICANT_CONNECTION_CHANGE_ACTION));
-
-		permsRequested[Const.PERM_REQUEST_OFFLINE_MAP] = prefMapOffline;
-
-		/*
-		 * Refresh map layers when offline map is selected and we have storage permission
-		 * (it might have been granted while we were gone, in which case we wouldn't have the layer)
-		 */
-		if (prefMapOffline
-			&& (mapSectionFragment != null)
-			&& StorageAccess.isStorageAccessGranted(this))
-		{
-			mapSectionFragment.onMapSourceChanged();
-		}
 
 		requestPermissions();
 
@@ -968,13 +926,6 @@ public class MainActivity extends AppCompatActivity implements LocationListener,
 			|| permsRequested[Const.PERM_REQUEST_CELL_INFO]) {
 			if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED)
 				perms.add(Manifest.permission.ACCESS_FINE_LOCATION);
-		}
-
-		if (permsRequested[Const.PERM_REQUEST_OFFLINE_MAP]) {
-			if (!StorageAccess.isStorageAccessGranted(this))
-			{
-				perms.add(Manifest.permission.WRITE_EXTERNAL_STORAGE);
-			}
 		}
 
 		if (perms.size() > 0)

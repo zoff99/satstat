@@ -220,8 +220,6 @@
         <item>Por intensidade do sinal</item>
     </string-array>
 
-    <string name="pref_map_offline">Usar mapa offline</string>
-    <string name="pref_map_offline_summary">Renderizar mapas no dispositivo (requer baixar um mapa offline)</string>
     <string name="pref_map_path">Pasta de mapas offline</string>
     <string name="map_path_title">Caminho para a pasta de mapas offline:</string>
     <string name="map_path_fileman">Para navegar para a pasta de mapas offline, você precisa instalar um gerenciador de arquivos suportado.</string>
@@ -234,7 +232,6 @@
     <string name="status_map_purged">Cache de ladrilhos de mapas limpo</string>
     <string name="status_perm_location">Nenhuma informação de localização ou rádio será mostrada a menos que você autorize o acesso à localização do dispositivo</string>
     <string name="status_perm_refresh_agps">Para recarregar os dados AGPS, você deve permitir o acesso à localização do dispositivo</string>
-    <string name="status_perm_offline_map">Para usar mapas offline, você deve permitir o acesso a seus arquivos</string>
     <string name="notify_perm_title">SatStat NG está pedindo permissões</string>
     <string name="notify_perm_body">Toque para permitir ou negar</string>
     <string name="pref_cid2">Mostrar ambos formatos de ID de célula</string>

@@ -19,7 +19,6 @@
 
 package com.vonglasow.michael.satstat.ui;
 
-import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -39,8 +38,6 @@ import org.mapsforge.map.android.graphics.AndroidGraphicFactory;
 import org.mapsforge.map.android.input.MapZoomControls.Orientation;
 import org.mapsforge.map.android.util.AndroidUtil;
 import org.mapsforge.map.android.view.MapView;
-import org.mapsforge.map.datastore.MultiMapDataStore;
-import org.mapsforge.map.datastore.MultiMapDataStore.DataPolicy;
 import org.mapsforge.map.layer.Layer;
 import org.mapsforge.map.layer.LayerManager;
 import org.mapsforge.map.layer.Layers;
@@ -49,10 +46,6 @@ import org.mapsforge.map.layer.download.TileDownloadLayer;
 import org.mapsforge.map.layer.download.tilesource.OnlineTileSource;
 import org.mapsforge.map.layer.overlay.Circle;
 import org.mapsforge.map.layer.overlay.Marker;
-import org.mapsforge.map.layer.renderer.TileRendererLayer;
-import org.mapsforge.map.reader.MapFile;
-import org.mapsforge.map.reader.header.MapFileException;
-import org.mapsforge.map.rendertheme.InternalRenderTheme;
 import org.mapsforge.map.util.MapViewProjection;
 
 import com.vonglasow.michael.satstat.Const;
@@ -67,7 +60,6 @@ import android.content.res.Resources;
 import android.content.res.TypedArray;
 import android.graphics.drawable.Drawable;
 import com.vonglasow.michael.satstat.utils.SatInfo;
-import com.vonglasow.michael.satstat.utils.StorageAccess;
 import android.location.GnssStatus;
 import android.location.Location;
 import android.location.LocationManager;
@@ -106,9 +98,7 @@ public class MapSectionFragment extends Fragment {
 	OnlineTileSource onlineTileSource;
 	private MapView mapMap;
 	private TileDownloadLayer mapDownloadLayer = null;
-	private TileRendererLayer mapRendererLayer = null;
 	private TileCache mapDownloadTileCache = null;
-	private TileCache mapRendererTileCache = null;
 	private ImageButton mapReattach;
 	private TextView mapAttribution;
 	private boolean isMapViewAttached = true;
@@ -233,100 +223,24 @@ public class MapSectionFragment extends Fragment {
 		LayerManager layerManager = mapMap.getLayerManager();
 		Layers layers = layerManager.getLayers();
 
-		if (mainActivity.prefMapOffline && StorageAccess.isStorageAccessGranted(mainActivity)) {
-			/*
-			 * If offline maps are enabled AND we have storage permission, use offline map tiles.
-			 * Skip this step if we don't have permission, else we would pollute the cache with blank tiles.
-			 */
-			if (mapRendererTileCache == null)
-				mapRendererTileCache = AndroidUtil.createExternalStorageTileCache(this.getContext(),
-						Const.TILE_CACHE_INTERNAL_RENDER_THEME,
-						Math.round(AndroidUtil.getMinimumCacheSize(this.getContext(),
-								mapMap.getModel().displayModel.getTileSize(),
-								mapMap.getModel().frameBufferModel.getOverdrawFactor(),
-								1f)),
-								mapMap.getModel().displayModel.getTileSize(),
-								true);
-			
-			/*
-			 * If the offline map path changes, we need to purge the cache. This ensures we don't serve stale
-			 * tiles generated from the old map set.
-			 * 
-			 * We accomplish this by comparing the current map path to the map path for which we last
-			 * instantiated a cache. If they differ, we flush the cache and store the new map path.
-			 */
-			String cachedPath = mainActivity.mSharedPreferences.getString(Const.KEY_PREF_MAP_CACHED_PATH, "");
-			if (!cachedPath.equals(mainActivity.prefMapPath)) {
-				mapRendererTileCache.purge();
-				SharedPreferences.Editor spEditor = mainActivity.mSharedPreferences.edit();
-				spEditor.putString(Const.KEY_PREF_MAP_CACHED_PATH, mainActivity.prefMapPath);
-				spEditor.commit();
-			}
-			
-			MultiMapDataStore mapDataStore = new MultiMapDataStore(DataPolicy.DEDUPLICATE);
-			File mapDir = new File(mainActivity.prefMapPath);
-			Log.i(TAG, String.format("Looking for maps in: %s", mapDir.getName()));
-			File[] mapFiles = null;
-			if (mapDir.exists() && mapDir.canRead() && mapDir.isDirectory())
-			{
-				// listFiles() returns null if the folder cannot be read, so check before looping
-				mapFiles = mapDir.listFiles();
-			}
-			if (mapFiles == null)
-			{
-				mapFiles = new File[0];
-			}
-			for (File file : mapFiles)
-			{
-				if (file.isFile())
-				{
-					try
-					{
-						MapFile mapFile = new MapFile(file);
-						mapDataStore.addMapDataStore(mapFile, false, false);
-						Log.i(TAG, String.format("Added map file: %s", file.getName()));
-					}
-					catch (MapFileException e)
-					{
-						// not a map file, skip
-						Log.w(TAG, String.format("Could not add map file: %s", file.getName()));
-					}
-				}
-			}
+		// use online map tiles
+		if (mapDownloadTileCache == null)
+		{
+			mapDownloadTileCache = AndroidUtil.createExternalStorageTileCache(this.getContext(),
+					Const.TILE_CACHE_OSM,
+					Math.round(AndroidUtil.getMinimumCacheSize(this.getContext(),
+							mapMap.getModel().displayModel.getTileSize(),
+							mapMap.getModel().frameBufferModel.getOverdrawFactor(),
+							1f)),
+							mapMap.getModel().displayModel.getTileSize(),
+							true);
+		}
 
-			mapRendererLayer = new TileRendererLayer(mapRendererTileCache, mapDataStore,
-					mapMap.getModel().mapViewPosition, false, true, false, AndroidGraphicFactory.INSTANCE);
-
-			mapRendererLayer.setXmlRenderTheme(InternalRenderTheme.OSMARENDER);
-
-			//mapRendererLayer.setTextScale(1.5f); // FIXME
-			layers.add(0, mapRendererLayer);
-			mapAttribution.setText(R.string.osm_attribution);
-		} else if (!mainActivity.prefMapOffline) {
-			// use online map tiles
-			if (mapDownloadTileCache == null)
-				mapDownloadTileCache = AndroidUtil.createExternalStorageTileCache(this.getContext(),
-						Const.TILE_CACHE_OSM,
-						Math.round(AndroidUtil.getMinimumCacheSize(this.getContext(),
-								mapMap.getModel().displayModel.getTileSize(),
-								mapMap.getModel().frameBufferModel.getOverdrawFactor(),
-								1f)),
-								mapMap.getModel().displayModel.getTileSize(),
-								true);
-
-			mapDownloadLayer = new TileDownloadLayer(mapDownloadTileCache,
-					mapMap.getModel().mapViewPosition, onlineTileSource,
-					AndroidGraphicFactory.INSTANCE);
-			layers.add(0, mapDownloadLayer);
-			/*
-			 * Since tiles are now sourced from OSM (following Mapquest's decision to discontinue their free
-			 * tile service), attribution is the same for online and offline. This may change if we switch
-			 * to a different tile source (or allow multiple ones) - therefore, attribution should still
-			 * depend on the map source.
-			 */
-			mapAttribution.setText(R.string.osm_attribution);
-		} else
-			mapAttribution.setText("");
+		mapDownloadLayer = new TileDownloadLayer(mapDownloadTileCache,
+				mapMap.getModel().mapViewPosition, onlineTileSource,
+				AndroidGraphicFactory.INSTANCE);
+		layers.add(0, mapDownloadLayer);
+		mapAttribution.setText(R.string.osm_attribution);
 
 		//parse list of location providers
 		if (createOverlays)
@@ -361,21 +275,9 @@ public class MapSectionFragment extends Fragment {
 			mapDownloadLayer = null;
 		}
 		
-		if (mapRendererLayer != null) {
-			if (layers != null)
-				layers.remove(mapRendererLayer);
-			mapRendererLayer.onDestroy();
-			mapRendererLayer = null;
-		}
-		
 		if (mapDownloadTileCache != null) {
 			mapDownloadTileCache.destroy();
 			mapDownloadTileCache = null;
-		}
-
-		if (mapRendererTileCache != null) {
-			mapRendererTileCache.destroy();
-			mapRendererTileCache = null;
 		}
 
 		if (destroyOverlays && (layers != null))

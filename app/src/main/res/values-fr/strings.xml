@@ -218,8 +218,6 @@
         <item>Par niveau du signal</item>
     </string-array>
 
-    <string name="pref_map_offline">Utiliser la carte hors connexion</string>
-    <string name="pref_map_offline_summary">Rendu des cartes sur l\'appareil (nécessite le téléchargement d\'une carte hors connexion)</string>
     <string name="pref_map_path">Dossier des cartes hors connexion</string>
     <string name="map_path_title">Chemin du dossier des cartes hors connexion:</string>
     <string name="map_path_fileman">Pour parcourrir le dossier des cartes hors connexion, vous devez installer un gestionnaire de fichiers compatible.</string>
@@ -232,7 +230,6 @@
     <string name="status_map_purged">Cache des tuiles de carte effacé</string>
     <string name="status_perm_location">Aucune position ou information radio ne peut être affichée sans la permission d\'accéder à la position de l\'appareil</string>
     <string name="status_perm_refresh_agps">Pour rafraîchir les données AGPS, vous devez donner la permission d\'accéder à la position de l\'appareil</string>
-    <string name="status_perm_offline_map">Pour utiliser les cartes hors connexion, vous devez donner la permission d\'accéder aux fichiers</string>
     <string name="notify_perm_title">SatStat NG requiert des permissions</string>
     <string name="notify_perm_body">Toucher pour accepter ou refuser</string>
     <string name="pref_cid2">Afficher les deux formats de cellule</string>

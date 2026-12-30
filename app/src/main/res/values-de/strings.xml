@@ -214,8 +214,6 @@
         <item>Nach Signalstärke</item>
     </string-array>
 
-    <string name="pref_map_offline">Offline-Karte benutzen</string>
-    <string name="pref_map_offline_summary">Karten auf dem Gerät rendern (Download einer Offline-Karte erforderlich)</string>
     <string name="pref_map_path">Ordner für Offline-Karten</string>
     <string name="map_path_title">Pfad des Ordners für Offline-Karten:</string>
     <string name="map_path_fileman">Um nach dem Ordner für Offline-Karten zu suchen, benötigen Sie einen unterstützten Dateimanager.</string>
@@ -226,7 +224,6 @@
     <string name="status_map_purged">Karten-Cache gelöscht</string>
     <string name="status_perm_location">Standort- und Funknetzinformationen werden erst angezeigt, wenn Sie den Zugriff auf den Standort Ihres Geräts zulassen</string>
     <string name="status_perm_refresh_agps">Um AGPS-Daten zu aktualisieren, müsen Sie den Zugriff auf den Standort Ihres Geräts zulassen</string>
-    <string name="status_perm_offline_map">Um Offline-Karten zu benutzen, müssen Sie den Zugriff auf Dateien zulassen</string>
     <string name="notify_perm_title">SatStat NG benötigt Berechtigungen</string>
     <string name="notify_perm_body">Zum Zulassen oder Verweigern antippen</string>
     <string name="pref_cid2">Cell-IDs in beiden Formaten anzeigen</string>

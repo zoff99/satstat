@@ -223,8 +223,6 @@
         <item>Jel erősség szerint</item>
     </string-array>
 
-    <string name="pref_map_offline">Offline térkép használata</string>
-    <string name="pref_map_offline_summary">Térkép rajzolása az eszközön (le kell tölteni hozzá egy térképet)</string>
     <string name="pref_map_path">Térkép könyvtára</string>
     <string name="map_path_title">Elérési út a térkép könyvtárához:</string>
     <string name="map_path_fileman">A térkép könyvtárának kitallózásához telepíteni kell egy támogatott fájlkezelőt.</string>
@@ -237,7 +235,6 @@
     <string name="status_map_purged">A térképcsempék gyorsítótára kiürítve</string>
     <string name="status_perm_location">A pozíció és a hálózati információk megjelenítéséhez engedélyezned kell a hozzáférést az eszköz helyadataihoz</string>
     <string name="status_perm_refresh_agps">Az AGPS adatok frissítéséhez engedélyezned kell a hozzáférést az eszköz helyadataihoz</string>
-    <string name="status_perm_offline_map">Offline térkép letöltéséhez engedélyezned kell a hozzáférést a Tárolóhoz</string>
     <string name="notify_perm_title">A SatStat NG megigényli a szükséges jogokat</string>
     <string name="notify_perm_body">Érintsd meg az engedélyezéshez vagy tiltáshoz</string>
     <string name="pref_cid2">Mindkét cella ID formátum megjelenítése</string>

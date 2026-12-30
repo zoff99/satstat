@@ -111,9 +111,7 @@ public class Const {
 	public static final String KEY_PREF_MAP_ZOOM = "pref_map_zoom";
 	public static final String KEY_PREF_UNIT_TYPE = "pref_unit_type";
 	public static final String KEY_PREF_KNOTS = "pref_knots";
-	public static final String KEY_PREF_MAP_OFFLINE = "pref_map_offline";
 	public static final String KEY_PREF_MAP_PATH = "pref_map_path";
-	public static final String KEY_PREF_MAP_CACHED_PATH = "pref_map_cached_path";
 	public static final String KEY_PREF_MAP_PURGE = "pref_map_purge";
 	public static final String KEY_PREF_COORD = "pref_coord";
 	public static final int KEY_PREF_COORD_DECIMAL = 0;
@@ -220,11 +218,6 @@ public class Const {
 	 */
 	public static final int PERM_REQUEST_STARTUP = 6;
 
-	/**
-	 * Permission request when using offline map
-	 */
-	public static final int PERM_REQUEST_OFFLINE_MAP = 7;
-	
 	/**
 	 * Permission request for location access, sent via notification
 	 */

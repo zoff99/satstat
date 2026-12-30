@@ -252,8 +252,6 @@
         <item>3</item>
     </string-array>
 
-    <string name="pref_map_offline">Użyj mapy offline</string>
-    <string name="pref_map_offline_summary">Renderuj mapy na urządzeniu (wymaga pobrania mapy offline)</string>
     <string name="pref_map_path">Folder mapy offline</string>
     <string name="map_path_title">Ścieżka do folderu mapy offline:</string>
     <string name="map_path_fileman">Aby wyszukać folder mapy offline, musisz zainstalować obsługiwanego menedżera plików.</string>
@@ -266,7 +264,6 @@
     <string name="status_map_purged">Wyczyszczono pamięć podręczną kafelków mapy</string>
     <string name="status_perm_location">Żadne informacje o lokalizacji ani informacje o radiu nie będą wyświetlane, chyba że udzielisz pozwolenia na dostęp do lokalizacji urządzenia</string>
     <string name="status_perm_refresh_agps">Aby odświeżyć dane AGPS, musisz udzielić pozwolenia na dostęp do lokalizacji urządzenia</string>
-    <string name="status_perm_offline_map">Aby korzystać z map offline, musisz udzielić pozwolenia na dostęp do plików</string>
     <string name="notify_perm_title">SatStat NG prosi o uprawnienia</string>
     <string name="notify_perm_body">Dotknij, aby przyznać lub odmówić</string>
     <string name="pref_cid2">Wyświetl oba formaty identyfikatorów komórek</string>
