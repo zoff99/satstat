@@ -101,7 +101,7 @@
         &lt;/p&gt;&lt;p&gt;
         Copyright &#169; 2013 – 2023 Michael von Glasow and contributors
         &lt;br/&gt;
-        Portions &#169; Jonathan Stott, k9mail, mapsforge.org, Polidea
+        Portions &#169; Jonathan Stott, k9mail, mapsforge.org
         &lt;/p&gt;&lt;p&gt;
         This program is free software: you can redistribute it and/or modify
         it under the terms of the GNU General Public License as published by
@@ -215,19 +215,9 @@
     <string name="map_path_fileman">Per poder seleccionar la carpeta, es necessita instal·lar un gestor d\'arxius suportat.</string>
     <string name="action_ok">D\'acord</string>
     <string name="action_cancel">Cancel·la</string>
-    <string name="pref_map_download">Baixar mapa offline</string>
-    <string name="pref_map_download_summary">Baixar mapes desde Mapsforge</string>
     <string name="pref_map_purge">Esborrar les teseles a memòria cau</string>
     <string name="pref_map_purge_summary">Todes les teseles seran baixades o renderitzades de nou, útil en cas de problemes</string>
     <string name="status_map_purged">Les teseles a memòria cau han estat esborrades</string>
-    <string name="title_activity_map_download">Baixar mapa offline</string>
-    <string name="status_folder_empty">La carpeta està buida</string>
-    <string name="status_already_downloading">S\'està ja baixant una mapa del meteix nom</string>
-    <string name="confirm_download">Sembla que ja tens una còpia actual d\'aquesta mapa. Vols baixar-la tanmateix?</string>
-    <string name="action_yes">Sí</string>
-    <string name="action_no">No</string>
-    <string name="status_downloads_completed">Totes les baixades s\'han completades</string>
-    <string name="status_perm_map_download">Per baixar mapes offline, cal permetre l\'accés a fitxers</string>
     <string name="status_perm_location">Per veure ubicació o xarxes, cal permetre l\'accés a l\'ubicació del dispositiu</string>
     <string name="status_perm_refresh_agps">Per actualitzar dades AGPS, cal permetre l\'accés a l\'ubicació del dispositiu</string>
     <string name="status_perm_offline_map">Per utilitzar mapes offline, cal permetre l\'accés a fitxers</string>

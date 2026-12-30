@@ -64,7 +64,6 @@ public class SettingsActivity extends AppCompatActivity implements OnPreferenceC
 	private SharedPreferences mSharedPreferences;
 	Preference prefMapPath;
 	String prefMapPathValue = Const.MAP_PATH_DEFAULT;
-	Preference prefMapDownload;
 	Preference prefMapPurge;
 
 	@SuppressLint("NewApi")
@@ -144,16 +143,6 @@ public class SettingsActivity extends AppCompatActivity implements OnPreferenceC
 			intent.putExtra(FileBrowserActivity.startDirectoryParameter, mapDir.getAbsolutePath());
 			startActivityForResult(intent, REQUEST_CODE_PICK_MAP_PATH);
 			return true;
-		} else if (preference == prefMapDownload) {
-			if (StorageAccess.isStorageAccessGranted(this))
-			{
-				startActivity(new Intent(this, MapDownloadActivity.class));
-			}
-			else
-			{
-				ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, Const.PERM_REQUEST_MAP_DOWNLOAD);
-			}
-			return true;
 		} else if (preference == prefMapPurge) {
 			TileCache mapRendererTileCache = AndroidUtil.createExternalStorageTileCache(this,
 					Const.TILE_CACHE_INTERNAL_RENDER_THEME, 0, 256, true);
@@ -186,14 +175,8 @@ public class SettingsActivity extends AppCompatActivity implements OnPreferenceC
 	@Override
 	public void onRequestPermissionsResult(int requestCode, String permissions[], int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        if ((requestCode == Const.PERM_REQUEST_MAP_DOWNLOAD) && (grantResults.length > 0)) {
-			if (grantResults[0] == PackageManager.PERMISSION_GRANTED)
-				startActivity(new Intent(this, MapDownloadActivity.class));
-			else {
-				String message = getString(R.string.status_perm_map_download);
-				Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
-			}
-		} else if ((requestCode == Const.PERM_REQUEST_LOCATION_PREF) && (grantResults.length > 0)) {
+        if ((requestCode == Const.PERM_REQUEST_LOCATION_PREF) && (grantResults.length > 0))
+        {
 			if (grantResults[0] == PackageManager.PERMISSION_GRANTED) {
 				NotificationManager notificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
 				notificationManager.cancel(Const.PERM_REQUEST_LOCATION_NOTIFICATION);
@@ -264,8 +247,6 @@ public class SettingsActivity extends AppCompatActivity implements OnPreferenceC
 		prefMapPathValue = mSharedPreferences.getString(Const.KEY_PREF_MAP_PATH, StorageAccess.getDefaultMapPath(this));
 		prefMapPath.setSummary(prefMapPathValue);
 		prefMapPath.setOnPreferenceClickListener(this);
-		prefMapDownload = sf.findPreference(Const.KEY_PREF_MAP_DOWNLOAD);
-		prefMapDownload.setOnPreferenceClickListener(this);
 		prefMapPurge = sf.findPreference(Const.KEY_PREF_MAP_PURGE);
 		prefMapPurge.setOnPreferenceClickListener(this);
 	}

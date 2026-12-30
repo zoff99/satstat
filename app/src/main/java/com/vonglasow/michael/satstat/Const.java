@@ -45,7 +45,6 @@ public class Const {
 	public static final String GPS_ENABLED_CHANGE = "android.location.GPS_ENABLED_CHANGE";
 	public static final String GPS_FIX_CHANGE = "android.location.GPS_FIX_CHANGE";
 	public static final String AGPS_DATA_EXPIRED = "com.vonglasow.michael.satstat.AGPS_DATA_EXPIRED";
-	public static final String DOWNLOAD_RECEIVER_REGISTERED = "com.vonglasow.michael.satstat.DOWNLOAD_RECEIVER_REGISTERED";
 	
 	
 	/**
@@ -115,7 +114,6 @@ public class Const {
 	public static final String KEY_PREF_MAP_OFFLINE = "pref_map_offline";
 	public static final String KEY_PREF_MAP_PATH = "pref_map_path";
 	public static final String KEY_PREF_MAP_CACHED_PATH = "pref_map_cached_path";
-	public static final String KEY_PREF_MAP_DOWNLOAD = "pref_map_download";
 	public static final String KEY_PREF_MAP_PURGE = "pref_map_purge";
 	public static final String KEY_PREF_COORD = "pref_coord";
 	public static final int KEY_PREF_COORD_DECIMAL = 0;
@@ -178,11 +176,6 @@ public class Const {
 
 
 	/**
-	 * Key for a previously saved state of an {@code Activity} instance
-	 */
-	public static final String KEY_SAVED_INSTANCE_STATE = "savedInstanceState";
-	
-	/**
 	 * Key for a {@link ResultReceiver}
 	 */
 	public static final String KEY_RESULT_RECEIVER = "resultReceiver";
@@ -202,11 +195,6 @@ public class Const {
 	 */
 	public static final String KEY_REQUEST_CODE = "requestCode";
 	
-	/**
-	 * Permission request when launching the map download dialog
-	 */
-	public static final int PERM_REQUEST_MAP_DOWNLOAD = 1;
-
 	/**
 	 * Permission request when registering phone state listener
 	 */

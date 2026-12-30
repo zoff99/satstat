@@ -105,7 +105,7 @@
         &lt;/p&gt;&lt;p&gt;
         Copyright &#169; 2013 – 2023 Michael von Glasow eta laguntzaileak
         &lt;br/&gt;
-        Portions &#169; Jonathan Stott, k9mail, mapsforge.org, Polidea
+        Portions &#169; Jonathan Stott, k9mail, mapsforge.org
         &lt;/p&gt;&lt;p&gt;
 		Programa hau software librea da: GNUren Lizentzia Publiko Orokorraren arabera
 		birbanatu edota alda dezakezu, Software Librearen Fundazioak argitaratu bezala,
@@ -257,19 +257,9 @@
     <string name="map_path_oi_filemanager">OI fitxategi arakatzailea</string>
     <string name="action_ok">ADOS</string>
     <string name="action_cancel">Utzi</string>
-    <string name="pref_map_download">Deskargatu lineaz kanpoko mapa</string>
-    <string name="pref_map_download_summary">Eskuratu mapak Mapsforge-etik</string>
     <string name="pref_map_purge">Garbitu maparen lauza-cachea</string>
     <string name="pref_map_purge_summary">Behartu lauza guztiak berriro deskargatu edo errendatzea, arazoak konpontzeko erabilgarria</string>
     <string name="status_map_purged">Maparen lauza-cachea garbitu da</string>
-    <string name="title_activity_map_download">Deskargatu lineaz kanpoko mapa</string>
-    <string name="status_folder_empty">Karpeta hutsik dago</string>
-    <string name="status_already_downloading">Izen bereko mapa bat ari da deskargatzen dagoeneko</string>
-    <string name="confirm_download">Badirudi mapa honen bertsio eguneratu bat daukazula dagoeneko. Edonola ere deskargatu nahi duzu?</string>
-    <string name="action_yes">Bai</string>
-    <string name="action_no">Ez</string>
-    <string name="status_downloads_completed">Deskarga guztiak bukatu dira</string>
-    <string name="status_perm_map_download">Lineaz kanpoko mapak deskargatzeko fitxategiak atzitzeko baimena eman behar duzu</string>
     <string name="status_perm_location">Ez da kokapen- edo sare-informaziorik erakutsiko gailuaren kokapena atzitzeko baimena eman ezean</string>
     <string name="status_perm_refresh_agps">AGPS datuak freskatzeko gailuaren kokapena atzitzeko baimena eman behar duzu</string>
     <string name="status_perm_offline_map">Lineaz kanpoko mapak erabiltzeko fitxategiak atzitzeko baimena eman behar duzu</string>
@@ -278,7 +268,5 @@
     <string name="pref_cid2">Erakutsi gailu ID formatu biak</string>
     <string name="pref_cid2_summary">Erakutsi banandutako eta banandu gabeko formak, goian hautatutakoa lehenengo agertuko dela</string>
     <string name="utm_outside_latitude_range">Kokapena UTM barrutitik kanpo</string>
-    <string name="download_error">Errorea gertatu da zerbitzariko mapen zerrenda berreskuratzen saiatzean</string>
-    <string name="download_retry">Saiatu berriro</string>
 
 </resources>

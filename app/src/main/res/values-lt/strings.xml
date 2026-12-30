@@ -100,7 +100,7 @@
         &lt;/p&gt;&lt;p&gt;
         Copyright &#169; 2013 – 2023 Michael von Glasow and contributors
         &lt;br/&gt;
-        Portions &#169; Jonathan Stott, k9mail, mapsforge.org, Polidea
+        Portions &#169; Jonathan Stott, k9mail, mapsforge.org
         &lt;/p&gt;&lt;p&gt;
         This program is free software: you can redistribute it and/or modify
         it under the terms of the GNU General Public License as published by
@@ -214,19 +214,9 @@
     <string name="map_path_fileman">Kad galėtumete peržvelgti aplankus, reikia įdiegti palaikomą failų tvarkyklę.</string>
     <string name="action_ok">Gerai</string>
     <string name="action_cancel">Atšaukti</string>
-    <string name="pref_map_download">Atsisiųsti offline žemėlapį</string>
-    <string name="pref_map_download_summary">Atsisiųsti Mapsforge žemėlapių</string>
     <string name="pref_map_purge">Išvalyti talpykloje saugomas kaladėles</string>
     <string name="pref_map_purge_summary">Visos žemėlapio kaladėlės bus parsiunčiamos arba atvaizduojamos iš naujo, naudinga bėdašaudystei</string>
     <string name="status_map_purged">Talpykloje saugomos kaladėlės išvalytos</string>
-    <string name="title_activity_map_download">Atsisiųsti offline žemėlapį</string>
-    <string name="status_folder_empty">Aplankas yra tuščias</string>
-    <string name="status_already_downloading">Jau vyksta to pačio pavadinimo žemėlapio atsisiuntimas</string>
-    <string name="confirm_download">Atrodo, kad jau turite šio žemėlapio naujausią versiją. Ar jį norite vis tiek atsisiųsti?</string>
-    <string name="action_yes">Taip</string>
-    <string name="action_no">Ne</string>
-    <string name="status_downloads_completed">Visi atsisiuntimai yra pabaigti</string>
-    <string name="status_perm_map_download">Kad galėtumete atsisiųsti offline žemėlapius, reikia leidimo failus įrenginyje pasiekti</string>
     <string name="status_perm_location">Kad galėtumete matyti vietovės arba bevielių tinklų informacijas, reikia leidimo įrenginio vietovės informaciją pasiekti</string>
     <string name="status_perm_refresh_agps">Kad galėtumete atnaujinti AGPS duomenis, reikia leidimo įrenginio vietovės informaciją pasiekti</string>
     <string name="status_perm_offline_map">Kad galėtumete naudoti offline žemėlapius, reikia leidimo failus įrenginyje pasiekti</string>
@@ -234,7 +224,5 @@
     <string name="notify_perm_body">Palieskite, norėdami leisti arba atmesti</string>
     <string name="pref_cid2">Nurodyti abi ląstelių ID formas</string>
     <string name="pref_cid2_summary">Nurodyti ir sudalytą ir nesudalytą formą (anksčiau išrinkta forma bus nurodama viršuje)</string>
-    <string name="download_error">Klaida parsiunčiant žemelapių sąraša</string>
-    <string name="download_retry">Pabandyti dar kartą</string>
     
 </resources>

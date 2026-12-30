@@ -106,7 +106,7 @@
         &lt;/p&gt;&lt;p&gt;
         Copyright &#169; 2013 – 2023 Michael von Glasow and contributors
         &lt;br/&gt;
-        Portions &#169; Jonathan Stott, k9mail, mapsforge.org, Polidea
+        Portions &#169; Jonathan Stott, k9mail, mapsforge.org
         &lt;/p&gt;&lt;p&gt;
         Ce programme est un logiciel libre; vous pouvez le redistribuer ou le
         modifier suivant les termes de la GNU General Public License telle que publiée
@@ -227,19 +227,9 @@
     <string name="map_path_oi_filemanager">Gestionnaire de fichiers OI</string>
     <string name="action_ok">OK</string>
     <string name="action_cancel">Annuler</string>
-    <string name="pref_map_download">Télécharger la carte hors connexion</string>
-    <string name="pref_map_download_summary">Télécharger des cartes de Mapsforge</string>
     <string name="pref_map_purge">Effacer le cache des tuiles de carte</string>
     <string name="pref_map_purge_summary">Forcer le téléchargement ou le rendu des tuiles, utile en cas de problème</string>
     <string name="status_map_purged">Cache des tuiles de carte effacé</string>
-    <string name="title_activity_map_download">Télécharger la carte hors connexion</string>
-    <string name="status_folder_empty">Le dossier est vide</string>
-    <string name="status_already_downloading">Le téléchargement d\'une carte du même nom est déjà en cours.</string>
-    <string name="confirm_download">Il semble que vous ayez déjà une copie à jour de cette carte. Voulez-vous vraiment la télécharger ?</string>
-    <string name="action_yes">Oui</string>
-    <string name="action_no">Non</string>
-    <string name="status_downloads_completed">Tous les téléchargements sont terminés</string>
-    <string name="status_perm_map_download">Pour télécharger les cartes hors connexion, vous devez donner la permission d\'accéder aux fichiers</string>
     <string name="status_perm_location">Aucune position ou information radio ne peut être affichée sans la permission d\'accéder à la position de l\'appareil</string>
     <string name="status_perm_refresh_agps">Pour rafraîchir les données AGPS, vous devez donner la permission d\'accéder à la position de l\'appareil</string>
     <string name="status_perm_offline_map">Pour utiliser les cartes hors connexion, vous devez donner la permission d\'accéder aux fichiers</string>

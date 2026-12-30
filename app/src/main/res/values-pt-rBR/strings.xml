@@ -105,7 +105,7 @@
         &lt;/p&gt;&lt;p&gt;
         Copyright &#169; 2013 – 2023 Michael von Glasow e contribuidores
         &lt;br/&gt;
-        Porções &#169; Jonathan Stott, k9mail, mapsforge.org, Polidea
+        Porções &#169; Jonathan Stott, k9mail, mapsforge.org
         &lt;/p&gt;&lt;p&gt;
         Este programa é um software livre; você pode redistribuí-lo e/ou
         modificá-lo dentro dos termos da Licença Pública Geral GNU como
@@ -229,18 +229,9 @@
     <string name="map_path_oi_filemanager">OI File Manager</string>
     <string name="action_ok">OK</string>
     <string name="action_cancel">Cancelar</string>
-    <string name="pref_map_download">Baixar mapa offline</string>
     <string name="pref_map_purge">Limpar cache de ladrilos de mapa</string>
     <string name="pref_map_purge_summary">Forçar todos os ladrilhos a serem buscados ou renderizados novamente, útil para solução de problemas</string>
     <string name="status_map_purged">Cache de ladrilhos de mapas limpo</string>
-    <string name="title_activity_map_download">Baixar mapa offline</string>
-    <string name="status_folder_empty">A pasta está vazia</string>
-    <string name="status_already_downloading">Um download para um mapa de mesmo nome já está em progresso</string>
-    <string name="confirm_download">Parece que você já possui uma cópia atualizada deste mapa. Você quer baixá-lo mesmo assim?</string>
-    <string name="action_yes">Sim</string>
-    <string name="action_no">Não</string>
-    <string name="status_downloads_completed">Todos os downloads foram completados</string>
-    <string name="status_perm_map_download">Para baixar mapas offline, você deve permitir o acesso a seus arquivos</string>
     <string name="status_perm_location">Nenhuma informação de localização ou rádio será mostrada a menos que você autorize o acesso à localização do dispositivo</string>
     <string name="status_perm_refresh_agps">Para recarregar os dados AGPS, você deve permitir o acesso à localização do dispositivo</string>
     <string name="status_perm_offline_map">Para usar mapas offline, você deve permitir o acesso a seus arquivos</string>

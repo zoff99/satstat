@@ -105,7 +105,7 @@
         &lt;/p&gt;&lt;p&gt;
         Copyright &#169; 2013 – 2023 Michael von Glasow and contributors
         &lt;br/&gt;
-        Portions &#169; Jonathan Stott, k9mail, mapsforge.org, Polidea
+        Portions &#169; Jonathan Stott, k9mail, mapsforge.org
         &lt;/p&gt;&lt;p&gt;
         This program is free software: you can redistribute it and/or modify
         it under the terms of the GNU General Public License as published by
@@ -232,19 +232,9 @@
     <string name="map_path_oi_filemanager">OI File Manager</string>
     <string name="action_ok">OK</string>
     <string name="action_cancel">Mégse</string>
-    <string name="pref_map_download">Offline térkép letöltése</string>
-    <string name="pref_map_download_summary">Térképek beszerzése a Mapsforge-tól</string>
     <string name="pref_map_purge">Térképcsempék gyorsítótárának törlése</string>
     <string name="pref_map_purge_summary">Az összes térképcsempe újratöltésének vagy újrarajzolásának kényszerítése. Hibakereséshez hasznos lehet</string>
     <string name="status_map_purged">A térképcsempék gyorsítótára kiürítve</string>
-    <string name="title_activity_map_download">Offline térkép letöltése</string>
-    <string name="status_folder_empty">A könyvtár üres</string>
-    <string name="status_already_downloading">Egy azonos nevű térkép letöltése már folyamatban van</string>
-    <string name="confirm_download">Úgy tűnik, már megvan a legfrissebb változatod ebből a térképből. Biztos le akarod tölteni?</string>
-    <string name="action_yes">Igen</string>
-    <string name="action_no">Nem</string>
-    <string name="status_downloads_completed">Minden letöltés befejeződött</string>
-    <string name="status_perm_map_download">Offline térkép letöltéséhez engedélyezned kell a hozzáférést a Tárolóhoz</string>
     <string name="status_perm_location">A pozíció és a hálózati információk megjelenítéséhez engedélyezned kell a hozzáférést az eszköz helyadataihoz</string>
     <string name="status_perm_refresh_agps">Az AGPS adatok frissítéséhez engedélyezned kell a hozzáférést az eszköz helyadataihoz</string>
     <string name="status_perm_offline_map">Offline térkép letöltéséhez engedélyezned kell a hozzáférést a Tárolóhoz</string>
@@ -253,7 +243,5 @@
     <string name="pref_cid2">Mindkét cella ID formátum megjelenítése</string>
     <string name="pref_cid2_summary">Megjelenítés különválasztott és egyben lévő formában is. A fentebb kiválasztott formátum jelenik meg felül.</string>
     <string name="utm_outside_latitude_range">A pozíció kívül esik az UTM tartományán</string>
-    <string name="download_error">Hiba történt a térképlista letöltése közben</string>
-    <string name="download_retry">Újra</string>
 
 </resources>

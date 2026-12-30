@@ -105,7 +105,7 @@
         &lt;/p&gt;&lt;p&gt;
         Copyright &#169; 2013 – 2023 Michael von Glasow i współtwórcy
         &lt;br/&gt;
-        Portions &#169; Jonathan Stott, k9mail, mapsforge.org, Polidea
+        Portions &#169; Jonathan Stott, k9mail, mapsforge.org
         &lt;/p&gt;&lt;p&gt;
         Ten program jest wolnym oprogramowaniem: możesz go redystrybuować i/lub modyfikować
          na warunkach Powszechnej Licencji Publicznej GNU opublikowanej przez
@@ -261,19 +261,9 @@
     <string name="map_path_oi_filemanager">Menedżer plików OI</string>
     <string name="action_ok">OK</string>
     <string name="action_cancel">Anuluj</string>
-    <string name="pref_map_download">Pobierz mapę offline</string>
-    <string name="pref_map_download_summary">Pobierz mapy z Mapsforge</string>
     <string name="pref_map_purge">Wyczyść pamięć podręczną kafelków mapy</string>
     <string name="pref_map_purge_summary">Wymuś ponowne pobranie lub wyrenderowanie wszystkich kafelków, przydatne przy rozwiązywaniu problemów</string>
     <string name="status_map_purged">Wyczyszczono pamięć podręczną kafelków mapy</string>
-    <string name="title_activity_map_download">Pobierz mapę offline</string>
-    <string name="status_folder_empty">Folder jest pusty</string>
-    <string name="status_already_downloading">Pobieranie mapy o tej samej nazwie już trwa</string>
-    <string name="confirm_download">Wygląda na to, że masz już aktualną kopię tej mapy. Czy mimo to chcesz to pobrać?</string>
-    <string name="action_yes">Tak</string>
-    <string name="action_no">Nie</string>
-    <string name="status_downloads_completed">Wszystkie pobierania zostały zakończone</string>
-    <string name="status_perm_map_download">Aby pobrać mapy offline, musisz udzielić pozwolenia na dostęp do plików</string>
     <string name="status_perm_location">Żadne informacje o lokalizacji ani informacje o radiu nie będą wyświetlane, chyba że udzielisz pozwolenia na dostęp do lokalizacji urządzenia</string>
     <string name="status_perm_refresh_agps">Aby odświeżyć dane AGPS, musisz udzielić pozwolenia na dostęp do lokalizacji urządzenia</string>
     <string name="status_perm_offline_map">Aby korzystać z map offline, musisz udzielić pozwolenia na dostęp do plików</string>
@@ -282,7 +272,5 @@
     <string name="pref_cid2">Wyświetl oba formaty identyfikatorów komórek</string>
     <string name="pref_cid2_summary">Pokaż formularze podzielone i nierozdzielone, przy czym ten wybrany powyżej pojawi się na górze</string>
     <string name="utm_outside_latitude_range">Pozycja poza zakresem UTM</string>
-    <string name="download_error">Wystąpił błąd podczas próby pobrania listy map z serwera</string>
-    <string name="download_retry">Ponów</string>
 
 </resources>
