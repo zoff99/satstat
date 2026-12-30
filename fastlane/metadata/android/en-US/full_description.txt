@@ -8,7 +8,6 @@ What is different here:
 * Shows satellites from more constellations, including NavIC (IRNSS)
 * Fixes the layout when a large system font size is set
 * Online map tiles are loaded over HTTPS, so the map works on current Android versions
-* Offline maps work on Android 11 and later: map files are kept in the app's own folder and no storage permission is asked for
 * Bug reports go to github.com/zoff99/satstat/issues
 
 GPS and other location providers:
