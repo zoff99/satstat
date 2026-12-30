@@ -937,6 +937,15 @@ public class MainActivity extends AppCompatActivity implements LocationListener,
 				perms.add(Manifest.permission.ACCESS_FINE_LOCATION);
 		}
 
+		// Android 13 and later: ask if a GPS notification was switched on but cannot be shown
+		if ((Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
+				&& (mSharedPreferences.getBoolean(Const.KEY_PREF_NOTIFY_FIX, false)
+						|| mSharedPreferences.getBoolean(Const.KEY_PREF_NOTIFY_SEARCH, false))
+				&& (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED))
+		{
+			perms.add(Manifest.permission.POST_NOTIFICATIONS);
+		}
+
 		if (perms.size() > 0)
 			ActivityCompat.requestPermissions(this, perms.toArray(new String[]{}), Const.PERM_REQUEST_STARTUP);
 	}

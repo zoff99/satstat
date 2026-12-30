@@ -19,6 +19,7 @@
 
 package com.vonglasow.michael.satstat.ui;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
@@ -32,6 +33,7 @@ import com.vonglasow.michael.satstat.R;
 
 import android.Manifest;
 import android.location.LocationManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.preference.ListPreference;
 import android.preference.Preference;
@@ -142,14 +144,19 @@ public class SettingsActivity extends AppCompatActivity implements OnPreferenceC
 	@Override
 	public void onRequestPermissionsResult(int requestCode, String permissions[], int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        if ((requestCode == Const.PERM_REQUEST_LOCATION_PREF) && (grantResults.length > 0))
+        if (requestCode == Const.PERM_REQUEST_LOCATION_PREF)
         {
-			if (grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+			// the answer may be about location, notifications or both, so check what we have now
+			if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED)
+			{
 				NotificationManager notificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
 				notificationManager.cancel(Const.PERM_REQUEST_LOCATION_NOTIFICATION);
 				PasvLocListenerService.startIfEnabled(this);
-			} else
+			}
+			else
+			{
 				Log.i(TAG, "ACCESS_FINE_LOCATION permission not granted, a notification will appear when it is needed");
+			}
 		}
 	}
 
@@ -169,18 +176,30 @@ public class SettingsActivity extends AppCompatActivity implements OnPreferenceC
 	public void onSharedPreferenceChanged(SharedPreferences sharedPreferences,
 			String key) {
 		boolean needsLocationPerm = false;
+		boolean needsNotificationPerm = false;
 		if (key.equals(Const.KEY_PREF_NOTIFY_FIX) || key.equals(Const.KEY_PREF_NOTIFY_SEARCH)) {
 			boolean notifyFix = sharedPreferences.getBoolean(Const.KEY_PREF_NOTIFY_FIX, false);
 			boolean notifySearch = sharedPreferences.getBoolean(Const.KEY_PREF_NOTIFY_SEARCH, false);
 			if (!(notifyFix || notifySearch)) {
 				Intent stopServiceIntent = new Intent(this, PasvLocListenerService.class);
 				this.stopService(stopServiceIntent);
-			} else if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-				needsLocationPerm = true;
 			}
 			else
 			{
-				PasvLocListenerService.startIfEnabled(this);
+				if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED)
+				{
+					needsLocationPerm = true;
+				}
+				else
+				{
+					PasvLocListenerService.startIfEnabled(this);
+				}
+				// Android 13 and later only show notifications after the user has allowed them
+				if ((Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
+						&& (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED))
+				{
+					needsNotificationPerm = true;
+				}
 			}
 		} else if (key.equals(Const.KEY_PREF_UPDATE_FREQ)) {
 			// this piece of code is necessary because Android has no way
@@ -201,8 +220,19 @@ public class SettingsActivity extends AppCompatActivity implements OnPreferenceC
 					needsLocationPerm = true;
 			}
 		}
+		ArrayList<String> perms = new ArrayList<String>();
 		if (needsLocationPerm)
-			ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, Const.PERM_REQUEST_LOCATION_PREF);
+		{
+			perms.add(Manifest.permission.ACCESS_FINE_LOCATION);
+		}
+		if (needsNotificationPerm)
+		{
+			perms.add(Manifest.permission.POST_NOTIFICATIONS);
+		}
+		if (!perms.isEmpty())
+		{
+			ActivityCompat.requestPermissions(this, perms.toArray(new String[]{}), Const.PERM_REQUEST_LOCATION_PREF);
+		}
 	}
 
 	@Override
