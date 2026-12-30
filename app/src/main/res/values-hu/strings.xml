@@ -223,11 +223,6 @@
         <item>Jel erősség szerint</item>
     </string-array>
 
-    <string name="pref_map_path">Térkép könyvtára</string>
-    <string name="map_path_title">Elérési út a térkép könyvtárához:</string>
-    <string name="map_path_fileman">A térkép könyvtárának kitallózásához telepíteni kell egy támogatott fájlkezelőt.</string>
-    <string name="map_path_cm_filemanager">CM File Manager</string>
-    <string name="map_path_oi_filemanager">OI File Manager</string>
     <string name="action_ok">OK</string>
     <string name="action_cancel">Mégse</string>
     <string name="pref_map_purge">Térképcsempék gyorsítótárának törlése</string>

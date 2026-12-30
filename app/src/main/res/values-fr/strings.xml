@@ -218,11 +218,6 @@
         <item>Par niveau du signal</item>
     </string-array>
 
-    <string name="pref_map_path">Dossier des cartes hors connexion</string>
-    <string name="map_path_title">Chemin du dossier des cartes hors connexion:</string>
-    <string name="map_path_fileman">Pour parcourrir le dossier des cartes hors connexion, vous devez installer un gestionnaire de fichiers compatible.</string>
-    <string name="map_path_cm_filemanager">Gestionnaire de fichier CM</string>
-    <string name="map_path_oi_filemanager">Gestionnaire de fichiers OI</string>
     <string name="action_ok">OK</string>
     <string name="action_cancel">Annuler</string>
     <string name="pref_map_purge">Effacer le cache des tuiles de carte</string>

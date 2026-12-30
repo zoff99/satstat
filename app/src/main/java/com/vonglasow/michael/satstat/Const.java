@@ -19,10 +19,7 @@
 
 package com.vonglasow.michael.satstat;
 
-import java.io.File;
-
 import android.net.ConnectivityManager;
-import android.os.Environment;
 
 /**
  * Constants used throughout the application.
@@ -111,7 +108,6 @@ public class Const {
 	public static final String KEY_PREF_MAP_ZOOM = "pref_map_zoom";
 	public static final String KEY_PREF_UNIT_TYPE = "pref_unit_type";
 	public static final String KEY_PREF_KNOTS = "pref_knots";
-	public static final String KEY_PREF_MAP_PATH = "pref_map_path";
 	public static final String KEY_PREF_MAP_PURGE = "pref_map_purge";
 	public static final String KEY_PREF_COORD = "pref_coord";
 	public static final int KEY_PREF_COORD_DECIMAL = 0;
@@ -159,18 +155,9 @@ public class Const {
 
 
 	/**
-	 * Tile cache name for tiles rendered with internal render theme
-	 */
-	public static final String TILE_CACHE_INTERNAL_RENDER_THEME = "InternalRenderTheme";
-
-
-	/**
 	 * MIME type for HTML
 	 */
 	public static final String CONTENT_TYPE_HTML = "text/html";
-
-
-	public static final String MAP_PATH_DEFAULT = new File(Environment.getExternalStorageDirectory(), "org.mapsforge/maps").getAbsolutePath();
 
 
 	/**

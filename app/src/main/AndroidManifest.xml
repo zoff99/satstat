@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:tools="http://schemas.android.com/tools"
+<manifest
     xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-feature
@@ -22,9 +22,6 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_LOCATION_EXTRA_COMMANDS" />
     <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
-        android:maxSdkVersion="29"
-        tools:ignore="ScopedStorage" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
     <!-- needed on 13+ or the notification is silently hidden (not a crash) -->
@@ -94,17 +91,6 @@
         <activity
             android:name=".utils.PermissionHelper$PermissionRequestActivity" >
         </activity>
-        <!-- This is necessary for file browser -->
-        <activity
-            android:name="ua.com.vassiliev.androidfilebrowser.FileBrowserActivity"
-            android:label="File browser"
-            android:exported="false"
-            android:configChanges="orientation|keyboardHidden">
-            <intent-filter>
-                <action android:name="ua.com.vassiliev.androidfilebrowser.SELECT_DIRECTORY_ACTION"></action>
-            </intent-filter>
-        </activity>
-        <!-- End of file browser necessity -->
     </application>
 
 </manifest>

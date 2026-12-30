@@ -19,7 +19,6 @@
 
 package com.vonglasow.michael.satstat.ui;
 
-import java.io.File;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
@@ -30,7 +29,6 @@ import org.mapsforge.map.layer.cache.TileCache;
 import com.vonglasow.michael.satstat.Const;
 import com.vonglasow.michael.satstat.PasvLocListenerService;
 import com.vonglasow.michael.satstat.R;
-import com.vonglasow.michael.satstat.utils.StorageAccess;
 
 import android.Manifest;
 import android.location.LocationManager;
@@ -47,7 +45,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import android.util.Log;
 import android.view.MenuItem;
 import android.widget.Toast;
-import ua.com.vassiliev.androidfilebrowser.FileBrowserActivity;
 import android.annotation.SuppressLint;
 import android.app.NotificationManager;
 import android.content.Context;
@@ -59,24 +56,9 @@ import android.content.pm.PackageManager;
 public class SettingsActivity extends AppCompatActivity implements OnPreferenceClickListener, OnSharedPreferenceChangeListener{
 	public static final String TAG = SettingsActivity.class.getSimpleName();
 
-	public static final int REQUEST_CODE_PICK_MAP_PATH = 1;
-
 	private SharedPreferences mSharedPreferences;
-	Preference prefMapPath;
-	String prefMapPathValue = Const.MAP_PATH_DEFAULT;
 	Preference prefMapPurge;
 
-	@SuppressLint("NewApi")
-	@Override
-	protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == REQUEST_CODE_PICK_MAP_PATH) {
-			if (resultCode == RESULT_OK) {
-				setMapPath(data.getStringExtra(FileBrowserActivity.returnDirectoryParameter));
-			}
-		}
-	}
-	
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
@@ -131,26 +113,11 @@ public class SettingsActivity extends AppCompatActivity implements OnPreferenceC
 	 */
 	@Override
 	public boolean onPreferenceClick(Preference preference) {
-		if (preference == prefMapPath) {
-			Intent intent = new Intent(FileBrowserActivity.INTENT_ACTION_SELECT_DIR, null, this, FileBrowserActivity.class);
-			File mapDir = new File(prefMapPathValue);
-			if (!mapDir.exists())
-				mapDir.mkdirs();
-			if (!mapDir.exists() || !mapDir.canWrite())
-				mapDir = getExternalFilesDir(null);
-			else if (!mapDir.isDirectory())
-				mapDir = mapDir.getParentFile();
-			intent.putExtra(FileBrowserActivity.startDirectoryParameter, mapDir.getAbsolutePath());
-			startActivityForResult(intent, REQUEST_CODE_PICK_MAP_PATH);
-			return true;
-		} else if (preference == prefMapPurge) {
-			TileCache mapRendererTileCache = AndroidUtil.createExternalStorageTileCache(this,
-					Const.TILE_CACHE_INTERNAL_RENDER_THEME, 0, 256, true);
+		if (preference == prefMapPurge)
+		{
 			TileCache mapDownloadTileCache = AndroidUtil.createExternalStorageTileCache(this,
 					Const.TILE_CACHE_OSM, 0, 256, true);
-			mapRendererTileCache.purge();
 			mapDownloadTileCache.purge();
-			mapRendererTileCache.destroy();
 			mapDownloadTileCache.destroy();
 			
 			/*
@@ -222,11 +189,6 @@ public class SettingsActivity extends AppCompatActivity implements OnPreferenceC
                 final String summary = (String)prefUpdateFreq.getEntries()[index];         
                 prefUpdateFreq.setSummary(summary);
             }
-		} else if (key.equals(Const.KEY_PREF_MAP_PATH)) {
-			SettingsFragment sf = (SettingsFragment) getFragmentManager().findFragmentById(android.R.id.content);
-			Preference prefMapPath = sf.findPreference(Const.KEY_PREF_MAP_PATH);
-			prefMapPathValue = mSharedPreferences.getString(Const.KEY_PREF_MAP_PATH, StorageAccess.getDefaultMapPath(this));
-			prefMapPath.setSummary(prefMapPathValue);
 		} else if (key.equals(Const.KEY_PREF_UPDATE_NETWORKS)) {
 			if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
 				Set<String> updateNetworks = sharedPreferences.getStringSet(Const.KEY_PREF_UPDATE_NETWORKS, new HashSet<String>());
@@ -243,10 +205,6 @@ public class SettingsActivity extends AppCompatActivity implements OnPreferenceC
 		super.onStart();
 
 		SettingsFragment sf = (SettingsFragment) getFragmentManager().findFragmentById(android.R.id.content);
-		prefMapPath = sf.findPreference(Const.KEY_PREF_MAP_PATH);
-		prefMapPathValue = mSharedPreferences.getString(Const.KEY_PREF_MAP_PATH, StorageAccess.getDefaultMapPath(this));
-		prefMapPath.setSummary(prefMapPathValue);
-		prefMapPath.setOnPreferenceClickListener(this);
 		prefMapPurge = sf.findPreference(Const.KEY_PREF_MAP_PURGE);
 		prefMapPurge.setOnPreferenceClickListener(this);
 	}
@@ -255,12 +213,6 @@ public class SettingsActivity extends AppCompatActivity implements OnPreferenceC
 	protected void onStop() {
 		mSharedPreferences.unregisterOnSharedPreferenceChangeListener(this);
 		super.onStop();
-	}
-
-	protected void setMapPath(String path) {
-		SharedPreferences.Editor spEditor = mSharedPreferences.edit();
-		spEditor.putString(Const.KEY_PREF_MAP_PATH, path);
-		spEditor.commit();
 	}
 
 	public static class SettingsFragment extends PreferenceFragment {

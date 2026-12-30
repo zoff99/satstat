@@ -214,9 +214,6 @@
         <item>Nach Signalstärke</item>
     </string-array>
 
-    <string name="pref_map_path">Ordner für Offline-Karten</string>
-    <string name="map_path_title">Pfad des Ordners für Offline-Karten:</string>
-    <string name="map_path_fileman">Um nach dem Ordner für Offline-Karten zu suchen, benötigen Sie einen unterstützten Dateimanager.</string>
     <string name="action_ok">OK</string>
     <string name="action_cancel">Abbrechen</string>
     <string name="pref_map_purge">Karten-Cache löschen</string>

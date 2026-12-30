@@ -220,11 +220,6 @@
         <item>Por intensidade do sinal</item>
     </string-array>
 
-    <string name="pref_map_path">Pasta de mapas offline</string>
-    <string name="map_path_title">Caminho para a pasta de mapas offline:</string>
-    <string name="map_path_fileman">Para navegar para a pasta de mapas offline, você precisa instalar um gerenciador de arquivos suportado.</string>
-    <string name="map_path_cm_filemanager">CM File Manager</string>
-    <string name="map_path_oi_filemanager">OI File Manager</string>
     <string name="action_ok">OK</string>
     <string name="action_cancel">Cancelar</string>
     <string name="pref_map_purge">Limpar cache de ladrilos de mapa</string>

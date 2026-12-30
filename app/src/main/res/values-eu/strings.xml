@@ -248,11 +248,6 @@
         <item>3</item>
     </string-array>
 
-    <string name="pref_map_path">Lineaz kanpoko mapentzat karpeta</string>
-    <string name="map_path_title">Lineaz kanpoko mapentzat karpetaren bidea:</string>
-    <string name="map_path_fileman">Karpeta hautatu ahal izateko onartutako fitxategi arakatzaile bat instalatu behar duzu.</string>
-    <string name="map_path_cm_filemanager">CM fitxategi arakatzailea</string>
-    <string name="map_path_oi_filemanager">OI fitxategi arakatzailea</string>
     <string name="action_ok">ADOS</string>
     <string name="action_cancel">Utzi</string>
     <string name="pref_map_purge">Garbitu maparen lauza-cachea</string>
