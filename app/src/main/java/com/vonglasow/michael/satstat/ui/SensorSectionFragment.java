@@ -216,6 +216,14 @@ public class SensorSectionFragment extends Fragment {
 
 
 	@Override
+	public void onResume()
+	{
+		super.onResume();
+		mainActivity.refreshOnChangeSensors();
+	}
+
+
+	@Override
 	public void onDestroyView() {
 		super.onDestroyView();
 		if (mainActivity.sensorSectionFragment == this)

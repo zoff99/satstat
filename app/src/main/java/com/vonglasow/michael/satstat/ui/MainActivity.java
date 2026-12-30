@@ -646,6 +646,29 @@ public class MainActivity extends AppCompatActivity implements LocationListener,
 	}
 
 	/**
+	 * Registers the sensors which only report changes once more, so that they send their
+	 * current value again. Without this a newly created sensor view would stay empty.
+	 */
+	void refreshOnChangeSensors()
+	{
+		// forget when the last values arrived, else the repeated ones would be skipped
+		mLightLast = 0;
+		mProximityLast = 0;
+		mHumidityLast = 0;
+		mTempLast = 0;
+
+		Sensor[] sensors = {mLightSensor, mProximitySensor, mHumiditySensor, mTempSensor};
+		for (Sensor sensor : sensors)
+		{
+			if (sensor != null)
+			{
+				sensorManager.unregisterListener(this, sensor);
+				sensorManager.registerListener(this, sensor, iSensorRate);
+			}
+		}
+	}
+
+	/**
 	 * Called when a sensor's reading changes. Updates sensor display and rotates sky plot according
 	 * to bearing.
 	 */
