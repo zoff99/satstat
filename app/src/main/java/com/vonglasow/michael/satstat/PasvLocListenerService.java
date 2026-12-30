@@ -25,7 +25,6 @@ import com.vonglasow.michael.satstat.utils.PermissionHelper;
 import uk.me.jstott.jcoord.LatLng;
 import uk.me.jstott.jcoord.MGRSRef;
 import android.Manifest;
-import android.annotation.SuppressLint;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -33,10 +32,8 @@ import android.app.PendingIntent;
 import android.app.Service;
 import androidx.core.app.ActivityCompat.OnRequestPermissionsResultCallback;
 import androidx.core.app.TaskStackBuilder;
-import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
-import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
 import android.content.pm.PackageManager;
@@ -82,37 +79,12 @@ public class PasvLocListenerService extends Service implements LocationListener,
 	private LocationManager mLocationManager;
 	private NotificationCompat.Builder mBuilder;
 	private SharedPreferences mSharedPreferences;
-	private BroadcastReceiver mGpsStatusReceiver = new BroadcastReceiver() {
-		@Override
-		public void onReceive(Context c, Intent intent) {
-			if (intent == null) return;
-			if (Const.GPS_ENABLED_CHANGE.equals(intent.getAction()) && !intent.getBooleanExtra("enabled", true)) {
-				// GPS_ENABLED_CHANGE, enabled=false: GPS disabled, dismiss notification
-				mStatus = GPS_INACTIVE;
-				stopForeground(true);
-			} else if (Const.GPS_FIX_CHANGE.equals(intent.getAction()) && intent.getBooleanExtra("enabled", false)) {
-				// GPS_FIX_CHANGE, enabled=true: GPS got fix, will be taken care of in onLocationChanged
-				mStatus = GPS_FIX;
-			} else if (intent.getAction() != null) {
-				// GPS_ENABLED_CHANGE, enabled=true: GPS enabled
-				// GPS_FIX_CHANGE, enabled=false: GPS lost fix
-				mStatus = GPS_SEARCH;
-				showStatusNoLocation();
-			} else {
-				// explicit start without an action: derive initial state from the provider
-				mStatus = mLocationManager.isProviderEnabled(LocationManager.GPS_PROVIDER) ? GPS_SEARCH : GPS_INACTIVE;
-				if (mStatus == GPS_SEARCH) showStatusNoLocation();
-			}
-		}
-	};
-
 	@Override
 	public IBinder onBind(Intent arg0) {
 		return null;
 	}
 
-	@SuppressLint("UnspecifiedRegisterReceiverFlag")
-    @Override
+	@Override
 	public void onCreate() {
 		super.onCreate(); //do we need that here?
 
@@ -131,19 +103,13 @@ public class PasvLocListenerService extends Service implements LocationListener,
 		if (mNotifyFix || mNotifySearch)
 			requestPermissions();
 
-		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-			registerReceiver(mGpsStatusReceiver, new IntentFilter(Const.GPS_ENABLED_CHANGE), Context.RECEIVER_NOT_EXPORTED);
-			registerReceiver(mGpsStatusReceiver, new IntentFilter(Const.GPS_FIX_CHANGE), Context.RECEIVER_NOT_EXPORTED);
-		} else {
-			registerReceiver(mGpsStatusReceiver, new IntentFilter(Const.GPS_ENABLED_CHANGE));
-			registerReceiver(mGpsStatusReceiver, new IntentFilter(Const.GPS_FIX_CHANGE));
-		}
 	}
 
 	@Override
 	public void onDestroy() {
 		stopForeground(true);
-		unregisterReceiver(mGpsStatusReceiver);
+		// the notification may have been posted without startForeground(), so cancel it too
+		((NotificationManager) getSystemService(NOTIFICATION_SERVICE)).cancel(ONGOING_NOTIFICATION);
 		mLocationManager.removeUpdates(this);
 		mLocationManager.unregisterGnssStatusCallback(mGnssStatusCallback);
 		mSharedPreferences.unregisterOnSharedPreferenceChangeListener(this);
@@ -159,10 +125,37 @@ public class PasvLocListenerService extends Service implements LocationListener,
 		}
 
 		@Override
+		public void onStarted()
+		{
+			// an app has started to use GPS
+			mStatus = GPS_SEARCH;
+			updateNotification();
+		}
+
+		@Override
+		public void onStopped()
+		{
+			// no app is using GPS any more
+			mStatus = GPS_INACTIVE;
+			updateNotification();
+		}
+
+		@Override
 		public void onSatelliteStatusChanged(GnssStatus status) {
 			mLastGnssStatus = status;
-			if (mNotifySearch && (mStatus != GPS_INACTIVE) && (mStatus != GPS_FIX)) {
-				showStatusNoLocation();
+			if (mStatus == GPS_FIX)
+			{
+				if (countSatellitesUsed(status) == 0)
+				{
+					// the fix was lost
+					mStatus = GPS_SEARCH;
+					updateNotification();
+				}
+			}
+			else
+			{
+				mStatus = GPS_SEARCH;
+				updateNotification();
 			}
 		}
 	};
@@ -170,8 +163,13 @@ public class PasvLocListenerService extends Service implements LocationListener,
 	@Override
 	public void onLocationChanged(Location location) {
 		if (!location.getProvider().equals(LocationManager.GPS_PROVIDER)) return;
-		if (mNotifyFix && (mStatus != GPS_INACTIVE)) {
-			mStatus = GPS_FIX;
+		if (mStatus == GPS_INACTIVE)
+		{
+			return;
+		}
+		mStatus = GPS_FIX;
+		if (mNotifyFix && (mBuilder != null))
+		{
 			int satsInView = 0;
 			int satsUsed = 0;
 			Iterable<SatInfo> sats = SatInfo.fromGnssStatus(mLastGnssStatus);
@@ -254,7 +252,7 @@ public class PasvLocListenerService extends Service implements LocationListener,
 
 			startForegroundSafely(mBuilder.build());
 		} else {
-			stopForeground(true);
+			updateNotification();
 		}
 	}
 
@@ -279,8 +277,7 @@ public class PasvLocListenerService extends Service implements LocationListener,
 				isGranted = true;
 		if (isGranted) {
 			requestLocationUpdates();
-			if (mNotifySearch && (mStatus != GPS_INACTIVE))
-				showStatusNoLocation();
+			updateNotification();
 		}
 		else
 			Log.w("PasvLocListenerService", "ACCESS_FINE_LOCATION permission not granted. Location notifications will not be available.");
@@ -294,8 +291,12 @@ public class PasvLocListenerService extends Service implements LocationListener,
 			mNotifySearch = sharedPreferences.getBoolean(Const.KEY_PREF_NOTIFY_SEARCH, mNotifySearch);
 			if (!(mNotifyFix || mNotifySearch)) {
 				stopSelf();
-			} else
+			}
+			else
+			{
 				requestPermissions();
+				updateNotification();
+			}
 		} else if (key.equals(Const.KEY_PREF_UNIT_TYPE)) {
 			prefUnitType = sharedPreferences.getBoolean(Const.KEY_PREF_UNIT_TYPE, prefUnitType);
 		} else if (key.equals(Const.KEY_PREF_KNOTS)) {
@@ -343,9 +344,8 @@ public class PasvLocListenerService extends Service implements LocationListener,
 
 		mBuilder.setContentIntent(mainPendingIntent);
 
-		// if we were started through a broadcast, mGpsStatusReceiver had
-		// no way of picking it up, so we need to forward it manually
-		mGpsStatusReceiver.onReceive(this, intent);
+		// show the notification right away, this also keeps the service alive
+		updateNotification();
 
 		return START_STICKY;
 	}
@@ -354,21 +354,51 @@ public class PasvLocListenerService extends Service implements LocationListener,
 	public void onStatusChanged(String provider, int status, Bundle extras) {
 	}
 
-	public void showStatusNoLocation() {
-		if (mBuilder == null) return; // not initialized yet (broadcast received before onStartCommand)
-		if (mNotifySearch && (mStatus != GPS_INACTIVE)) {
-			if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
-				mBuilder.setSmallIcon(R.drawable.ic_stat_notify_nolocation);
-				mBuilder.setContentTitle(getString(R.string.notify_nolocation_title));
-				mBuilder.setContentText(getString(R.string.notify_nolocation_body));
-				mBuilder.setStyle(null);
-
-				startForegroundSafely(mBuilder.build());
-			} else
-				requestPermissions();
-		} else {
-			stopForeground(true);
+	/**
+	 * Shows the notification for the current state while no fix details are displayed.
+	 * <p>
+	 * The notification stays visible as long as one of the two notification settings is on.
+	 * Android only delivers GPS events to a background service which shows a notification.
+	 */
+	private void updateNotification()
+	{
+		if (mBuilder == null)
+		{
+			return; // not initialized yet (GPS event received before onStartCommand)
 		}
+		if (!(mNotifyFix || mNotifySearch))
+		{
+			return;
+		}
+		if ((mStatus == GPS_FIX) && mNotifyFix)
+		{
+			return; // onLocationChanged() displays the fix details
+		}
+
+		if ((mStatus == GPS_SEARCH) && mNotifySearch)
+		{
+			mBuilder.setSmallIcon(R.drawable.ic_stat_notify_nolocation);
+			mBuilder.setContentTitle(getString(R.string.notify_nolocation_title));
+		} else {
+			mBuilder.setSmallIcon(R.drawable.ic_stat_notify_nolocation_m);
+			mBuilder.setContentTitle(getString(R.string.notify_idle_title));
+		}
+		mBuilder.setContentText(getString(R.string.notify_nolocation_body));
+		mBuilder.setStyle(null);
+		startForegroundSafely(mBuilder.build());
+	}
+
+	private static int countSatellitesUsed(GnssStatus status)
+	{
+		int used = 0;
+		for (int i = 0; i < status.getSatelliteCount(); i++)
+		{
+			if (status.usedInFix(i))
+			{
+				used++;
+			}
+		}
+		return used;
 	}
 
 	private void requestLocationUpdates() {
