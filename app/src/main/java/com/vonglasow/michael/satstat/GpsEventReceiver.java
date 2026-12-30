@@ -221,6 +221,8 @@ public class GpsEventReceiver extends BroadcastReceiver {
 			{
 				locationFlags = locationFlags | PendingIntent.FLAG_MUTABLE;
 			}
+			// Android 14 does not allow a mutable intent unless it names its receiver
+			mLocationIntent.setClass(mContext, GpsEventReceiver.class);
 			PendingIntent tempIntent = PendingIntent.getBroadcast(mContext, 0, mLocationIntent, locationFlags);
 			Log.i(GpsEventReceiver.class.getSimpleName(), "Requesting AGPS data update");
 			try {
