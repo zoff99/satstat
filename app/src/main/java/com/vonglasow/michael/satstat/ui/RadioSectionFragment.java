@@ -411,7 +411,7 @@ public class RadioSectionFragment extends Fragment {
 			public void run() {
 				int newNetworkType;
 				try {
-					newNetworkType = mainActivity.telephonyManager.getNetworkType();
+					newNetworkType = getCurrentNetworkType();
 				} catch (SecurityException e) {
 					// Permission not granted, stop polling for network type
 					Log.w(TAG, "Permission not granted, TelephonyManager#getNetworkType() failed");
@@ -444,7 +444,7 @@ public class RadioSectionFragment extends Fragment {
 			mainActivity.permsRequested[Const.PERM_REQUEST_CELL_INFO] = true;
 		//and make sure we have the correct network type
 		try {
-			onNetworkTypeChanged(mainActivity.telephonyManager.getNetworkType());
+			onNetworkTypeChanged(getCurrentNetworkType());
 		} catch (SecurityException e) {
 			// Permission not granted, can't retrieve network type
 			Log.w(TAG, "Permission not granted, TelephonyManager#getNetworkType() failed");
@@ -455,6 +455,22 @@ public class RadioSectionFragment extends Fragment {
 		mainActivity.radioSectionFragment = this;
 
 		return rootView;
+	}
+
+
+	/**
+	 * Returns the type of the mobile network, such as LTE.
+	 *
+	 * @throws SecurityException if the app is not allowed to read it
+	 */
+	private int getCurrentNetworkType()
+	{
+		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
+		{
+			// allowed with READ_BASIC_PHONE_STATE, which needs no permission dialog
+			return mainActivity.telephonyManager.getDataNetworkType();
+		}
+		return mainActivity.telephonyManager.getNetworkType();
 	}
 
 
