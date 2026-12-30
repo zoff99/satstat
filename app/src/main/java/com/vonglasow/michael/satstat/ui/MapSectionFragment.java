@@ -527,9 +527,10 @@ public class MapSectionFragment extends Fragment {
 
 		Layers layers = mapMap.getLayerManager().getLayers();
 
-		// remove all layers other than tile render layer from map
+		// remove all layers other than the tile download layer from map
 		for (Layer layer : layers)
-			if (!(layer instanceof TileRendererLayer) && !(layer instanceof TileDownloadLayer)) {
+			if (!(layer instanceof TileDownloadLayer))
+			{
 				layer.onDestroy();
 				layers.remove(layer);
 			}
